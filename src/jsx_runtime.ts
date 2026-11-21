@@ -1,13 +1,16 @@
+import type { HTMLAttributes } from "./html.d.ts";
+
 export namespace JSX {
   export type Element = Node | string | Element[];
 
   export type ElementType = keyof IntrinsicElements;
 
-  export interface IntrinsicElements {
-    a: HtmlAttributes<HTMLAnchorElement> & Parent;
-    input: HtmlAttributes<HTMLInputElement>;
-    div: HtmlAttributes<HTMLDivElement> & Parent;
-  }
+  export type IntrinsicElements = {
+    [k in keyof HTMLElementTagNameMap]: HtmlAttributes<
+      HTMLElementTagNameMap[k]
+    > &
+      HTMLAttributes;
+  };
 }
 
 export interface Node {
@@ -23,7 +26,8 @@ export type Children = Child | Child[];
 export interface Parent {
   children?: Children;
 }
-export type HtmlAttributes<T> = Partial<Bound<OmitReadonly<DomAttributes<T>>>>;
+export type HtmlAttributes<T> = Partial<Bound<OmitReadonly<DomAttributes<T>>>> &
+  Parent;
 
 type Bound<T> = {
   [K in keyof T as `$${string & K}`]: T[K];
