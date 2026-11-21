@@ -6,7 +6,7 @@ export namespace JSX {
   export type ElementType = keyof IntrinsicElements;
 
   export type IntrinsicElements = {
-    [k in keyof HTMLElementTagNameMap]: HtmlAttributes<
+    [k in keyof HTMLElementTagNameMap]: DomProperties<
       HTMLElementTagNameMap[k]
     > &
       HTMLAttributes;
@@ -26,7 +26,7 @@ export type Children = Child | Child[];
 export interface Parent {
   children?: Children;
 }
-export type HtmlAttributes<T> = Partial<Bound<OmitReadonly<DomAttributes<T>>>> &
+export type DomProperties<T> = Partial<Bound<OmitReadonly<DomAttributes<T>>>> &
   Parent;
 
 type Bound<T> = {
