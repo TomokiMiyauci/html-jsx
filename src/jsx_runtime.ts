@@ -1,4 +1,18 @@
 import type { HTMLAttributes } from "./html.d.ts";
+import type { DomSetterTypes } from "./patch.d.ts";
+
+type DomSetterOverrides<T> = Pick<
+  DomSetterTypes,
+  Extract<keyof T, keyof DomSetterTypes>
+>;
+
+type DomProperties<T> = Partial<
+  Bound<
+    Omit<OmitReadonly<DomAttributes<T>>, keyof DomSetterTypes> &
+      DomSetterOverrides<T>
+  >
+> &
+  Parent;
 
 export namespace JSX {
   export type Element = Node | string | Element[];
@@ -26,8 +40,6 @@ export type Children = Child | Child[];
 export interface Parent {
   children?: Children;
 }
-export type DomProperties<T> = Partial<Bound<OmitReadonly<DomAttributes<T>>>> &
-  Parent;
 
 type Bound<T> = {
   [K in keyof T as `$${string & K}`]: T[K];
