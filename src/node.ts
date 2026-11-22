@@ -1,4 +1,4 @@
-export interface Node {
+export interface VNode {
   type: string;
   attrs: Record<string, string>;
   properties: Record<string, unknown>;
@@ -7,4 +7,4 @@ export interface Node {
   ref: Function | null;
 }
 
-export type Child = Node | string;
+export type Child = VNode | string;
