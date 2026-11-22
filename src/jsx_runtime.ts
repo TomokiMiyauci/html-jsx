@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "./html.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
+import type { Element as _Element } from "./node.ts";
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -15,7 +16,7 @@ type DomProperties<T> = Partial<
   Parent;
 
 export namespace JSX {
-  export type Element = Node | string | Element[];
+  export type Element = _Element;
 
   export type ElementType = keyof IntrinsicElements;
 
@@ -30,17 +31,7 @@ export namespace JSX {
   };
 }
 
-export interface Node {
-  type: string;
-  attrs: Record<string, string>;
-  properties: Record<string, unknown>;
-  children: Child[];
-  key: unknown;
-  ref: Function | null;
-}
-
-export type Child = string | JSX.Element;
-export type Children = Child | Child[];
+export type Children = JSX.Element | JSX.Element[];
 
 export interface Parent {
   children?: Children;
@@ -54,11 +45,17 @@ type DomAttributes<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K];
 };
 
-export function jsx(type: Fragment, props: { children?: Child }): JSX.Element;
-export function jsx(type: string, props: { children?: Child }): JSX.Element;
+export function jsx(
+  type: Fragment,
+  props: { children?: JSX.Element },
+): JSX.Element;
+export function jsx(
+  type: string,
+  props: { children?: JSX.Element },
+): JSX.Element;
 export function jsx(
   type: string | Fragment,
-  props: { children?: Child; "$:key"?: unknown; "$:ref"?: Function },
+  props: { children?: JSX.Element; "$:key"?: unknown; "$:ref"?: Function },
 ): JSX.Element {
   if (type === Fragment) {
     return props.children ?? [];
@@ -87,12 +84,15 @@ export function jsx(
 
 export function jsxs(
   type: Fragment,
-  props: { children?: Child[] },
+  props: { children?: JSX.Element[] },
 ): JSX.Element;
-export function jsxs(type: string, props: { children?: Child[] }): JSX.Element;
+export function jsxs(
+  type: string,
+  props: { children?: JSX.Element[] },
+): JSX.Element;
 export function jsxs(
   type: string | Fragment,
-  props: { children?: Child[]; "$:key"?: unknown; "$:ref"?: Function },
+  props: { children?: JSX.Element[]; "$:key"?: unknown; "$:ref"?: Function },
 ): JSX.Element {
   if (type === Fragment) {
     return props.children ?? [];
