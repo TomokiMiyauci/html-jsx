@@ -16,7 +16,7 @@ type DomProperties<T> = Partial<
   Parent;
 
 export namespace JSX {
-  export type Element = Children;
+  export type Element = Child | Element[];
 
   export type ElementType = keyof IntrinsicElements;
 
@@ -31,7 +31,7 @@ export namespace JSX {
   };
 }
 
-export type Children = Child | Child[];
+export type Children = JSX.Element | JSX.Element[];
 
 export interface Parent {
   children?: Children;
