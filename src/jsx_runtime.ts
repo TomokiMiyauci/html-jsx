@@ -23,7 +23,10 @@ export namespace JSX {
     [k in keyof HTMLElementTagNameMap]: DomProperties<
       HTMLElementTagNameMap[k]
     > &
-      HTMLAttributes;
+      HTMLAttributes & {
+        "$:key"?: unknown;
+        "$:ref"?: (element: HTMLElementTagNameMap[k]) => void;
+      };
   };
 }
 
@@ -32,6 +35,8 @@ export interface Node {
   attrs: Record<string, string>;
   properties: Record<string, unknown>;
   children: Child[];
+  key: unknown;
+  ref: Function | null;
 }
 
 export type Child = string | JSX.Element;
@@ -53,7 +58,7 @@ export function jsx(type: Fragment, props: { children?: Child }): JSX.Element;
 export function jsx(type: string, props: { children?: Child }): JSX.Element;
 export function jsx(
   type: string | Fragment,
-  props: { children?: Child },
+  props: { children?: Child; "$:key"?: unknown; "$:ref"?: Function },
 ): JSX.Element {
   if (type === Fragment) {
     return props.children ?? [];
@@ -61,7 +66,12 @@ export function jsx(
 
   const attrs: Record<string, string> = {};
   const properties: Record<string, unknown> = {};
-  const { children: _children, ...rest } = props;
+  const {
+    children: _children,
+    "$:key": key,
+    "$:ref": ref = null,
+    ...rest
+  } = props;
   const children = _children === undefined ? [] : [_children];
 
   for (const [key, value] of Object.entries(rest)) {
@@ -72,7 +82,7 @@ export function jsx(
     }
   }
 
-  return { type, attrs, properties, children };
+  return { type, attrs, properties, children, ref, key };
 }
 
 export function jsxs(
@@ -82,7 +92,7 @@ export function jsxs(
 export function jsxs(type: string, props: { children?: Child[] }): JSX.Element;
 export function jsxs(
   type: string | Fragment,
-  props: { children?: Child[] },
+  props: { children?: Child[]; "$:key"?: unknown; "$:ref"?: Function },
 ): JSX.Element {
   if (type === Fragment) {
     return props.children ?? [];
@@ -90,7 +100,7 @@ export function jsxs(
 
   const attrs: Record<string, string> = {};
   const properties: Record<string, unknown> = {};
-  const { children = [], ...rest } = props;
+  const { children = [], "$:key": key, "$:ref": ref = null, ...rest } = props;
 
   for (const [key, value] of Object.entries(rest)) {
     if (key.startsWith("$")) {
@@ -100,7 +110,7 @@ export function jsxs(
     }
   }
 
-  return { type, attrs, properties, children };
+  return { type, attrs, properties, children, ref, key };
 }
 
 type IfEquals<X, Y, A = X, B = never> =
