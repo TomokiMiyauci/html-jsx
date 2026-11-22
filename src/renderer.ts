@@ -1,30 +1,26 @@
 import { JSX } from "./jsx_runtime.ts";
-import { init, VNode, attributesModule } from "snabbdom";
+import { init, VNode, attributesModule, toVNode } from "snabbdom";
 import { propsModule } from "./modules/props.ts";
 
 export interface Root {
   render(element: JSX.Element): void;
 }
 
-export function createRoot(parent: Element): Root {
-  const root = parent.ownerDocument.createElement("template");
-
-  parent.append(root);
-
-  let prev: VNode | undefined;
+export function createRoot(container: Node): Root {
+  let prev: VNode = toVNode(container);
 
   const patch = init([attributesModule, propsModule]);
 
   return {
     render(element): void {
-      const vnode = toVNode(element);
+      const vnode: VNode = { ...prev, children: toVNodes(element) };
 
-      prev = patch(prev ?? root, vnode);
+      prev = patch(prev, vnode);
     },
   };
 }
 
-function toVNode(element: JSX.Element): VNode {
+function fromElement(element: JSX.Element): VNode {
   if (typeof element === "string") {
     return {
       text: element,
@@ -37,7 +33,7 @@ function toVNode(element: JSX.Element): VNode {
   }
 
   if (Array.isArray(element)) {
-    const children = element.map(toVNode);
+    const children = element.map(fromElement);
 
     return {
       children,
@@ -49,14 +45,50 @@ function toVNode(element: JSX.Element): VNode {
     };
   }
 
-  const children = element.children.map(toVNode);
+  const children = element.children.map(fromElement);
+
+  const key = normalizeKey(element.key, "key is not supported type");
 
   return {
     sel: element.type,
     children,
-    data: { attrs: element.attrs, props: element.properties },
+    data: { attrs: element.attrs, props: element.properties, key },
     elm: undefined,
-    key: undefined,
+    key,
     text: undefined,
   };
+}
+
+function normalizeKey(key: unknown, message: string): PropertyKey | undefined {
+  if (key === null) return undefined;
+
+  if (!isValidKey(key)) {
+    console.warn(message);
+    return;
+  }
+
+  return key;
+}
+
+function isValidKey(key: unknown): key is PropertyKey | undefined {
+  switch (typeof key) {
+    case "string":
+    case "number":
+    case "symbol":
+    case "undefined": {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function toVNodes(element: JSX.Element): VNode[] {
+  if (Array.isArray(element)) {
+    const children = element.map(fromElement);
+
+    return children;
+  }
+
+  return [fromElement(element)];
 }
