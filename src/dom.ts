@@ -2,10 +2,13 @@ import { JSX } from "./jsx_runtime.ts";
 import { init, VNode, attributesModule } from "snabbdom";
 import { propsModule } from "./modules/props.ts";
 
-export function createRoot(parent: Element): {
+export interface Root {
   render(element: JSX.Element): void;
-} {
-  const root = document.createElement("template");
+}
+
+export function createRoot(parent: Element): Root {
+  const root = parent.ownerDocument.createElement("template");
+
   parent.append(root);
 
   let prev: VNode | undefined;
