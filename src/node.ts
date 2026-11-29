@@ -3,8 +3,8 @@ export interface VNode {
   attrs: Record<string, string>;
   properties: Record<string, unknown>;
   children: Child[];
-  key: unknown;
-  ref: Function | null;
+  key: string | null;
+  ref: Element | null;
 }
 
 export type Child = VNode | string;

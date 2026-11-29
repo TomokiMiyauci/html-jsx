@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "./html.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
-import type { Child } from "./node.ts";
+import type { Child, VNode } from "./node.ts";
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -16,22 +16,25 @@ type DomProperties<T> = Partial<
   Parent;
 
 export namespace JSX {
-  export type Element = Child | Element[];
+  export type Element = VNode;
 
   export type ElementType = keyof IntrinsicElements;
+
+  export interface IntrinsicAttributes {
+    "$:key"?: string;
+  }
 
   export type IntrinsicElements = {
     [k in keyof HTMLElementTagNameMap]: DomProperties<
       HTMLElementTagNameMap[k]
     > &
       HTMLAttributes & {
-        "$:key"?: unknown;
-        "$:ref"?: (element: HTMLElementTagNameMap[k]) => void;
+        "$:ref"?: HTMLElementTagNameMap[k];
       };
   };
 }
 
-export type Children = JSX.Element | JSX.Element[];
+export type Children = Child | Children[];
 
 export interface Parent {
   children?: Children;
@@ -45,21 +48,15 @@ type DomAttributes<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K];
 };
 
-export function jsx(type: Fragment, props: { children?: Child }): JSX.Element;
-export function jsx(type: string, props: { children?: Child }): JSX.Element;
 export function jsx(
-  type: string | Fragment,
-  props: { children?: Child; "$:key"?: unknown; "$:ref"?: Function },
+  type: string,
+  props: { children?: Child; "$:key"?: string; "$:ref"?: Element },
 ): JSX.Element {
-  if (type === Fragment) {
-    return props.children ?? [];
-  }
-
   const attrs: Record<string, string> = {};
   const properties: Record<string, unknown> = {};
   const {
     children: _children,
-    "$:key": key,
+    "$:key": key = null,
     "$:ref": ref = null,
     ...rest
   } = props;
@@ -77,21 +74,17 @@ export function jsx(
 }
 
 export function jsxs(
-  type: Fragment,
-  props: { children?: Child[] },
-): JSX.Element;
-export function jsxs(type: string, props: { children?: Child[] }): JSX.Element;
-export function jsxs(
-  type: string | Fragment,
-  props: { children?: Child[]; "$:key"?: unknown; "$:ref"?: Function },
+  type: string,
+  props: { children?: Child[]; "$:key"?: string | null; "$:ref"?: Element },
 ): JSX.Element {
-  if (type === Fragment) {
-    return props.children ?? [];
-  }
-
   const attrs: Record<string, string> = {};
   const properties: Record<string, unknown> = {};
-  const { children = [], "$:key": key, "$:ref": ref = null, ...rest } = props;
+  const {
+    children = [],
+    "$:key": key = null,
+    "$:ref": ref = null,
+    ...rest
+  } = props;
 
   for (const [key, value] of Object.entries(rest)) {
     if (key.startsWith("$")) {
@@ -119,6 +112,3 @@ type ReadonlyKeys<T> = {
 type PickReadonly<T> = Pick<T, ReadonlyKeys<T>>;
 
 type OmitReadonly<T> = Omit<T, keyof PickReadonly<T>>;
-
-export const Fragment = Symbol();
-type Fragment = typeof Fragment;
