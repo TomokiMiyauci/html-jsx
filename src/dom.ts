@@ -7,10 +7,10 @@ export interface DomMeta {
         tagName: string;
         attrs: Record<string, string>;
         ref: Element | null;
+        properties: Record<string, unknown>;
       }
-    | { type: "text" }
+    | { type: "text"; properties: Record<string, unknown> }
     | { type: "container" };
-  properties: Record<string, unknown>;
 }
 
 type DomNode = Element | Text;
@@ -45,7 +45,7 @@ export class DOMHost implements Host {
     const node = this.#resolve(prev);
     this.#bindings.set(next, node);
 
-    if (p.meta.type === "container") return;
+    if (p.meta.type === "container" || n.meta.type === "container") return;
 
     if (
       node instanceof Element &&
@@ -61,13 +61,13 @@ export class DOMHost implements Host {
       }
     }
 
-    for (const [key, value] of Object.entries(n.properties)) {
-      if (!(key in p.properties) || p.properties[key] !== value)
+    for (const [key, value] of Object.entries(n.meta.properties)) {
+      if (!(key in p.meta.properties) || p.meta.properties[key] !== value)
         Reflect.set(node, key, value);
     }
 
-    for (const key of Object.keys(p.properties)) {
-      if (!(key in n.properties)) Reflect.set(node, key, null);
+    for (const key of Object.keys(p.meta.properties)) {
+      if (!(key in n.meta.properties)) Reflect.set(node, key, null);
     }
   }
 
@@ -149,7 +149,7 @@ export class DOMHost implements Host {
 
     this.#bindings.set(vnode, node);
 
-    for (const [key, value] of Object.entries(meta.properties))
+    for (const [key, value] of Object.entries(meta.meta.properties))
       Reflect.set(node, key, value);
 
     if (node instanceof Element) {
