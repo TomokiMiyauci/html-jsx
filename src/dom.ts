@@ -1,17 +1,23 @@
 import type { Anchor, Branch, Host } from "@miyauci/tree-reconciler";
 
-export interface DomMeta {
-  meta:
-    | {
-        type: "element";
-        tagName: string;
-        attrs: Record<string, string>;
-        ref: Element | null;
-        properties: Record<string, unknown>;
-      }
-    | { type: "text"; properties: Record<string, unknown> }
-    | { type: "container" };
+export interface ElementMeta {
+  type: "element";
+  tagName: string;
+  attrs: Record<string, string>;
+  ref: Element | null;
+  properties: Record<string, unknown>;
 }
+
+export interface TextMeta {
+  type: "text";
+  properties: Record<string, unknown>;
+}
+
+export interface ContainerMeta {
+  type: "container";
+}
+
+export type DomMeta = ContainerMeta | ElementMeta | TextMeta;
 
 type DomNode = Element | Text;
 type DomParent = Node & ParentNode;
@@ -36,7 +42,7 @@ export class DOMHost implements Host {
     const p = this.#metas.get(prev)!;
     const n = this.#metas.get(next)!;
 
-    if (p.meta.type !== n.meta.type) {
+    if (p.type !== n.type) {
       throw new Error(
         "Matched branches must have the same kind of node: include the type in the key",
       );
@@ -45,29 +51,29 @@ export class DOMHost implements Host {
     const node = this.#resolve(prev);
     this.#bindings.set(next, node);
 
-    if (p.meta.type === "container" || n.meta.type === "container") return;
+    if (p.type === "container" || n.type === "container") return;
 
     if (
       node instanceof Element &&
-      p.meta.type === "element" &&
-      n.meta.type === "element"
+      p.type === "element" &&
+      n.type === "element"
     ) {
-      for (const [key, value] of Object.entries(n.meta.attrs)) {
-        if (p.meta.attrs[key] !== value) node.setAttribute(key, value);
+      for (const [key, value] of Object.entries(n.attrs)) {
+        if (p.attrs[key] !== value) node.setAttribute(key, value);
       }
 
-      for (const key of Object.keys(p.meta.attrs)) {
-        if (!(key in n.meta.attrs)) node.removeAttribute(key);
+      for (const key of Object.keys(p.attrs)) {
+        if (!(key in n.attrs)) node.removeAttribute(key);
       }
     }
 
-    for (const [key, value] of Object.entries(n.meta.properties)) {
-      if (!(key in p.meta.properties) || p.meta.properties[key] !== value)
+    for (const [key, value] of Object.entries(n.properties)) {
+      if (!(key in p.properties) || p.properties[key] !== value)
         Reflect.set(node, key, value);
     }
 
-    for (const key of Object.keys(p.meta.properties)) {
-      if (!(key in n.meta.properties)) Reflect.set(node, key, null);
+    for (const key of Object.keys(p.properties)) {
+      if (!(key in n.properties)) Reflect.set(node, key, null);
     }
   }
 
@@ -76,7 +82,7 @@ export class DOMHost implements Host {
 
     if (!meta) throw new Error("Branch has no DomMeta");
 
-    if (meta.meta.type === "container") {
+    if (meta.type === "container") {
       this.#bindings.set(vnode, this.#container);
 
       for (const child of vnode.children) {
@@ -119,7 +125,7 @@ export class DOMHost implements Host {
   #resolve(vnode: Branch): DomNode | DomParent {
     const meta = this.#metas.get(vnode);
 
-    if (meta?.meta.type === "container") return this.#container;
+    if (meta?.type === "container") return this.#container;
 
     const node = this.#bindings.get(vnode);
 
@@ -133,23 +139,23 @@ export class DOMHost implements Host {
 
     if (!meta) throw new Error("Branch has no DomMeta");
 
-    if (meta.meta.type === "container")
+    if (meta.type === "container")
       throw new Error("Container cannot be mounted");
 
     let node: DomNode;
 
-    if (meta.meta.type === "text") {
+    if (meta.type === "text") {
       node = this.#document.createTextNode("");
     } else {
-      node = meta.meta.ref ?? this.#document.createElement(meta.meta.tagName);
+      node = meta.ref ?? this.#document.createElement(meta.tagName);
 
-      for (const [key, value] of Object.entries(meta.meta.attrs))
+      for (const [key, value] of Object.entries(meta.attrs))
         node.setAttribute(key, value);
     }
 
     this.#bindings.set(vnode, node);
 
-    for (const [key, value] of Object.entries(meta.meta.properties))
+    for (const [key, value] of Object.entries(meta.properties))
       Reflect.set(node, key, value);
 
     if (node instanceof Element) {
