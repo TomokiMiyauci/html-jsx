@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "./html.d.ts";
+import type { IntrinsicElements as HTMLIntrinsicElements } from "./html.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
 import type { Child, VNode } from "./node.ts";
 
@@ -28,7 +28,7 @@ export namespace JSX {
     [k in keyof HTMLElementTagNameMap]: DomProperties<
       HTMLElementTagNameMap[k]
     > &
-      HTMLAttributes & {
+      HTMLIntrinsicElements[k] & {
         "$:ref"?: HTMLElementTagNameMap[k];
       };
   };
