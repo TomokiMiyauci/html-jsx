@@ -42,16 +42,12 @@ export class DOMHost implements Host {
     const p = this.#metas.get(prev)!;
     const n = this.#metas.get(next)!;
 
-    if (
-      node instanceof Element &&
-      p.type === "element" &&
-      n.type === "element"
-    ) {
+    if (p.type === "element" && n.type === "element") {
       for (const [key, value] of Object.entries(n.attrs)) {
-        if (p.attrs[key] !== value) node.setAttribute(key, value);
+        if (p.attrs[key] !== value) (node as Element).setAttribute(key, value);
       }
       for (const key of Object.keys(p.attrs)) {
-        if (!(key in n.attrs)) node.removeAttribute(key);
+        if (!(key in n.attrs)) (node as Element).removeAttribute(key);
       }
     }
 
