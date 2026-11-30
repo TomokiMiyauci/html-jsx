@@ -3,25 +3,36 @@ import { Child } from "./node.ts";
 import { DOMHost, DomMeta } from "./dom.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
 
-export interface Root {
-  render(element: Children): void;
-}
+export class Renderer {
+  #reconciler: Reconciler;
+  #metas: WeakMap<Branch, DomMeta>;
 
-export function createRoot(container: ParentNode): Root {
-  const weakmap = new WeakMap<Branch, DomMeta>();
-  const reconciler = new Reconciler(new DOMHost(document, container, weakmap));
+  constructor(container: ParentNode, document?: Document) {
+    const metas = new WeakMap<Branch, DomMeta>();
 
-  const rootVNode = Branch.of("#root", []);
-  weakmap.set(rootVNode, { type: "container" });
+    if (!document && container.ownerDocument) {
+      document = container.ownerDocument;
+    }
 
-  return {
-    render(children) {
-      const next = Branch.of("#root", toVNodes(children, weakmap));
-      weakmap.set(next, { type: "container" });
+    if (!document)
+      throw new Error(
+        "The container has no associated Document. An explicit Document is required.",
+      );
 
-      reconciler.update(next);
-    },
-  };
+    this.#metas = metas;
+    this.#reconciler = new Reconciler(new DOMHost(document, container, metas));
+  }
+
+  render(children: Children): void {
+    const next = Branch.of("#root", toVNodes(children, this.#metas));
+    this.#metas.set(next, { type: "container" });
+
+    this.#reconciler.update(next);
+  }
+
+  clear(): void {
+    this.#reconciler.clear();
+  }
 }
 
 function toVNodes(children: Children, map: WeakMap<Branch, DomMeta>): Branch[] {
