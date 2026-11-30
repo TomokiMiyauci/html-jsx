@@ -1,20 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { JSDOM } from "jsdom";
-import { createRoot } from "./renderer.ts";
+import { Renderer } from "./renderer.ts";
 import type { JSX } from "./jsx_runtime.ts";
 
-describe("createRoot", () => {
+describe("new Renderer", () => {
   let dom: JSDOM;
   let parent: HTMLDivElement;
 
   beforeEach(() => {
     dom = new JSDOM("<!doctype html>");
-    Object.assign(globalThis, {
-      document: dom.window.document,
-      Node: dom.window.Node,
-    });
-
-    parent = document.createElement("div");
+    parent = dom.window.document.createElement("div");
   });
 
   afterEach(() => {
@@ -23,17 +18,17 @@ describe("createRoot", () => {
 
   describe("initial render", () => {
     it("renders a string", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render("Hello");
 
       expect(parent.childNodes).toHaveLength(1);
-      expect(parent.childNodes[0].nodeType).toBe(Node.TEXT_NODE);
+      expect(parent.childNodes[0].nodeType).toBe(dom.window.Node.TEXT_NODE);
       expect(parent.childNodes[0].textContent).toBe("Hello");
     });
 
     it("renders an empty array", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render([]);
 
@@ -41,7 +36,7 @@ describe("createRoot", () => {
     });
 
     it("renders an array of strings", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render(["Hello", "World"]);
 
@@ -51,7 +46,7 @@ describe("createRoot", () => {
     });
 
     it("renders an empty element", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -67,7 +62,7 @@ describe("createRoot", () => {
     });
 
     it("renders an element with text", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -86,7 +81,7 @@ describe("createRoot", () => {
     });
 
     it("renders nested elements", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -115,7 +110,7 @@ describe("createRoot", () => {
     });
 
     it("renders mixed children", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render([
         {
@@ -144,7 +139,7 @@ describe("createRoot", () => {
     });
 
     it("renders attributes", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -162,7 +157,7 @@ describe("createRoot", () => {
     });
 
     it("renders DOM properties", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "input",
@@ -182,7 +177,7 @@ describe("createRoot", () => {
 
   describe("updates", () => {
     it("updates text", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render("Hello");
       root.render("World");
@@ -192,7 +187,7 @@ describe("createRoot", () => {
     });
 
     it("updates attributes", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -218,7 +213,7 @@ describe("createRoot", () => {
     });
 
     it("removes attributes", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -242,7 +237,7 @@ describe("createRoot", () => {
     });
 
     it("updates DOM properties", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "input",
@@ -266,7 +261,7 @@ describe("createRoot", () => {
     });
 
     it("adds children", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -291,7 +286,7 @@ describe("createRoot", () => {
     });
 
     it("removes children", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -316,7 +311,7 @@ describe("createRoot", () => {
     });
 
     it("replaces an element", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "span",
@@ -341,7 +336,7 @@ describe("createRoot", () => {
     });
 
     it("replaces a string with an element", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render("Hello");
       root.render({
@@ -358,7 +353,7 @@ describe("createRoot", () => {
     });
 
     it("replaces an element with a string", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -372,12 +367,12 @@ describe("createRoot", () => {
       root.render("Hello");
 
       expect(parent.childNodes).toHaveLength(1);
-      expect(parent.childNodes[0].nodeType).toBe(Node.TEXT_NODE);
+      expect(parent.childNodes[0].nodeType).toBe(dom.window.Node.TEXT_NODE);
       expect(parent.childNodes[0].textContent).toBe("Hello");
     });
 
     it("updates nested elements", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -419,7 +414,7 @@ describe("createRoot", () => {
     });
 
     it("handles consecutive renders", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render("A");
       root.render("B");
@@ -430,7 +425,7 @@ describe("createRoot", () => {
     });
 
     it("handles rendering the same content", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       const element: JSX.Element = {
         type: "div",
@@ -451,7 +446,7 @@ describe("createRoot", () => {
 
   describe("additional structure", () => {
     it("updates multiple root children", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render(["A", "B"]);
 
@@ -464,7 +459,7 @@ describe("createRoot", () => {
     });
 
     it("removes all root children", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render(["A", "B"]);
       root.render([]);
@@ -473,7 +468,7 @@ describe("createRoot", () => {
     });
 
     it("adds nested elements", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -527,7 +522,7 @@ describe("createRoot", () => {
     });
 
     it("removes nested elements", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -580,7 +575,7 @@ describe("createRoot", () => {
     });
 
     it("preserves element identity when updating the same element", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -607,7 +602,7 @@ describe("createRoot", () => {
     });
 
     it("replaces a nested element", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -655,7 +650,7 @@ describe("createRoot", () => {
 
   describe("additional attributes", () => {
     it("removes only missing attributes", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -690,7 +685,7 @@ describe("createRoot", () => {
     });
 
     it("updates one attribute while preserving the others", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
 
       root.render({
         type: "div",
@@ -728,7 +723,7 @@ describe("createRoot", () => {
 
   describe("additional DOM properties", () => {
     it("preserves object references", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const value = {
         nested: {
           count: 1,
@@ -753,7 +748,7 @@ describe("createRoot", () => {
     });
 
     it("preserves array references", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const value = [1, 2, 3];
 
       root.render({
@@ -773,7 +768,7 @@ describe("createRoot", () => {
     });
 
     it("preserves function references", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const handler = () => {};
 
       root.render({
@@ -793,7 +788,7 @@ describe("createRoot", () => {
     });
 
     it("updates an object reference", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const before = { count: 1 };
       const after = { count: 2 };
 
@@ -824,7 +819,7 @@ describe("createRoot", () => {
     });
 
     it("preserves an unchanged object reference across renders", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const value = { count: 1 };
 
       root.render({
@@ -853,7 +848,7 @@ describe("createRoot", () => {
     });
 
     it("removes a DOM property", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const value = { count: 1 };
 
       root.render({
@@ -866,7 +861,7 @@ describe("createRoot", () => {
       });
 
       const element = parent.firstElementChild as HTMLDivElement & {
-        customValue?: typeof value;
+        customValue: typeof value;
       };
 
       expect(element.customValue).toBe(value);
@@ -880,11 +875,11 @@ describe("createRoot", () => {
         ref: null,
       });
 
-      expect(element.customValue).toBeUndefined();
+      expect(element.customValue).toBeNull();
     });
 
     it("removes only missing properties", () => {
-      const root = createRoot(parent);
+      const root = new Renderer(parent);
       const value = { count: 1 };
       const handler = () => {};
 
@@ -917,12 +912,12 @@ describe("createRoot", () => {
       };
 
       expect(element.value).toBe(value);
-      expect(element.handler).toBeUndefined();
+      expect(element.handler).toBeNull();
     });
   });
 
   it("preserves element identity when reordering keyed elements", () => {
-    const root = createRoot(parent);
+    const root = new Renderer(parent);
 
     root.render([
       {
