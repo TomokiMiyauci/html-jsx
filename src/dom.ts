@@ -19,18 +19,15 @@ export interface ContainerMeta {
 
 export type DomMeta = ContainerMeta | ElementMeta | TextMeta;
 
-type DomNode = Element | Text;
-type DomParent = Node & ParentNode;
-
 export class DOMHost implements Host {
-  readonly #bindings = new WeakMap<Branch, DomNode | DomParent>();
+  readonly #bindings = new WeakMap<Branch, Node>();
   readonly #document: Document;
-  readonly #container: DomParent;
+  readonly #container: ParentNode;
   readonly #metas: WeakMap<Branch, DomMeta>;
 
   constructor(
     document: Document,
-    container: DomParent,
+    container: ParentNode,
     metas: WeakMap<Branch, DomMeta>,
   ) {
     this.#document = document;
@@ -39,19 +36,11 @@ export class DOMHost implements Host {
   }
 
   adopt(prev: Branch, next: Branch): void {
-    const p = this.#metas.get(prev)!;
-    const n = this.#metas.get(next)!;
-
-    if (p.type !== n.type) {
-      throw new Error(
-        "Matched branches must have the same kind of node: include the type in the key",
-      );
-    }
-
     const node = this.#resolve(prev);
     this.#bindings.set(next, node);
 
-    if (p.type === "container" || n.type === "container") return;
+    const p = this.#metas.get(prev)!;
+    const n = this.#metas.get(next)!;
 
     if (
       node instanceof Element &&
@@ -61,72 +50,55 @@ export class DOMHost implements Host {
       for (const [key, value] of Object.entries(n.attrs)) {
         if (p.attrs[key] !== value) node.setAttribute(key, value);
       }
-
       for (const key of Object.keys(p.attrs)) {
         if (!(key in n.attrs)) node.removeAttribute(key);
       }
     }
 
-    for (const [key, value] of Object.entries(n.properties)) {
-      if (!(key in p.properties) || p.properties[key] !== value)
-        Reflect.set(node, key, value);
-    }
+    if (p.type === "container" || n.type === "container") return;
 
+    for (const [key, value] of Object.entries(n.properties)) {
+      if (!(key in p.properties) || p.properties[key] !== value) {
+        Reflect.set(node, key, value);
+      }
+    }
     for (const key of Object.keys(p.properties)) {
       if (!(key in n.properties)) Reflect.set(node, key, null);
     }
   }
 
   create(vnode: Branch, at: Anchor): void {
-    const meta = this.#metas.get(vnode);
+    const node = this.#mount(vnode);
 
-    if (!meta) throw new Error("Branch has no DomMeta");
+    // The container already exists in the document: nothing to insert.
+    if (node === this.#container) return;
 
-    if (meta.type === "container") {
-      this.#bindings.set(vnode, this.#container);
-
-      for (const child of vnode.children) {
-        this.#container.appendChild(this.#mount(child));
-      }
-
-      return;
-    }
-
-    const parent = at.parent ? this.#resolve(at.parent) : this.#container;
-    const before = at.before ? this.#resolve(at.before) : null;
-
-    parent.insertBefore(this.#mount(vnode), before);
+    this.#parentOf(at).insertBefore(node, this.#beforeOf(at));
   }
 
   move(vnode: Branch, at: Anchor): void {
     const parent = this.#parentOf(at);
-    const before = at.before ? this.#resolve(at.before) : null;
     const node = this.#resolve(vnode);
+    const before = this.#beforeOf(at);
 
-    if (parent.moveBefore) {
-      parent.moveBefore(node, before);
-    } else {
-      parent.insertBefore(node, before);
-    }
+    if ("moveBefore" in parent) parent.moveBefore(node, before);
+    // Fallback for safari
+    else parent.insertBefore(node, before);
   }
 
   remove(vnode: Branch): void {
     const node = this.#resolve(vnode);
 
+    // The container is not owned: remove only what was placed in it.
+    if (node === this.#container) {
+      for (const child of vnode.children) this.remove(child);
+      return;
+    }
+
     node.parentNode?.removeChild(node);
   }
 
-  #parentOf(at: Anchor): DomParent {
-    return at.parent
-      ? (this.#resolve(at.parent) as DomParent)
-      : this.#container;
-  }
-
-  #resolve(vnode: Branch): DomNode | DomParent {
-    const meta = this.#metas.get(vnode);
-
-    if (meta?.type === "container") return this.#container;
-
+  #resolve(vnode: Branch): Node {
     const node = this.#bindings.get(vnode);
 
     if (!node) throw new Error("Branch is not bound to a DOM node");
@@ -134,32 +106,50 @@ export class DOMHost implements Host {
     return node;
   }
 
-  #mount(vnode: Branch): DomNode {
+  #parentOf(at: Anchor): Node | ParentNode {
+    return at.parent ? this.#resolve(at.parent) : this.#container;
+  }
+
+  #beforeOf(at: Anchor): Node | null {
+    return at.before ? this.#resolve(at.before) : null;
+  }
+
+  #mount(vnode: Branch): Node {
     const meta = this.#metas.get(vnode);
 
     if (!meta) throw new Error("Branch has no DomMeta");
 
-    if (meta.type === "container")
-      throw new Error("Container cannot be mounted");
+    let node: Node;
 
-    let node: DomNode;
+    switch (meta.type) {
+      case "container":
+        node = this.#container;
+        break;
+      case "text":
+        node = this.#document.createTextNode("");
+        break;
+      case "element": {
+        const element = meta.ref ?? this.#document.createElement(meta.tagName);
 
-    if (meta.type === "text") {
-      node = this.#document.createTextNode("");
-    } else {
-      node = meta.ref ?? this.#document.createElement(meta.tagName);
+        for (const [key, value] of Object.entries(meta.attrs)) {
+          element.setAttribute(key, value);
+        }
 
-      for (const [key, value] of Object.entries(meta.attrs))
-        node.setAttribute(key, value);
+        node = element;
+        break;
+      }
     }
 
     this.#bindings.set(vnode, node);
 
-    for (const [key, value] of Object.entries(meta.properties))
-      Reflect.set(node, key, value);
+    if (meta.type !== "container") {
+      for (const [key, value] of Object.entries(meta.properties)) {
+        Reflect.set(node, key, value);
+      }
+    }
 
-    if (node instanceof Element) {
-      for (const child of vnode.children) node.appendChild(this.#mount(child));
+    for (const child of vnode.children) {
+      node.appendChild(this.#mount(child));
     }
 
     return node;
