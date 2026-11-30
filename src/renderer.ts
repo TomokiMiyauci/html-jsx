@@ -3,6 +3,16 @@ import { Child, AttributeValue } from "./node.ts";
 import { DOMHost, DomMeta } from "./dom.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
 
+const key = {
+  container: "@root",
+  text: "@text",
+  element: (tag: string, key: string | null): string => {
+    const keyExpr = key === null ? "" : `#${key}`;
+
+    return `@element:${tag}` + keyExpr;
+  },
+};
+
 export class Renderer {
   #reconciler: Reconciler;
   #metas: WeakMap<Branch, DomMeta>;
@@ -24,10 +34,7 @@ export class Renderer {
   }
 
   render(children: Children): void {
-    const next = Branch.of(
-      createKey({ type: Type.Container }),
-      toBranches(children, this.#metas),
-    );
+    const next = Branch.of(key.container, toBranches(children, this.#metas));
     this.#metas.set(next, { type: "container" });
 
     this.#reconciler.update(next);
@@ -50,7 +57,7 @@ function toBranches(
 
 function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
   if (typeof child === "string") {
-    const branch = Branch.of(createKey({ type: Type.Text }));
+    const branch = Branch.of(key.text);
 
     map.set(branch, { type: "text", properties: { data: child } });
 
@@ -58,7 +65,7 @@ function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
   }
 
   const branch = Branch.of(
-    createKey({ type: Type.Element, tag: child.type, key: child.key }),
+    key.element(child.type, child.key),
     toBranches(child.children, map),
   );
 
@@ -94,31 +101,4 @@ function normalizeAttrs(
     },
     {},
   );
-}
-
-const enum Type {
-  Container,
-  Element,
-  Text,
-}
-
-type T =
-  | { type: Type.Container }
-  | { type: Type.Element; tag: string; key: string | null }
-  | { type: Type.Text };
-
-function createKey(t: T): string {
-  switch (t.type) {
-    case Type.Container: {
-      return "@root";
-    }
-    case Type.Element: {
-      const keyExpr = t.key === null ? "" : `#${t.key}`;
-
-      return `@element:${t.tag}` + keyExpr;
-    }
-    case Type.Text: {
-      return "@text";
-    }
-  }
 }
