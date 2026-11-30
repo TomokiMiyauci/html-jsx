@@ -60,6 +60,7 @@ export class DOMHost implements Host {
         if (!(key in n.meta.attrs)) node.removeAttribute(key);
       }
     }
+
     for (const [key, value] of Object.entries(n.properties)) {
       if (!(key in p.properties) || p.properties[key] !== value)
         Reflect.set(node, key, value);
@@ -76,7 +77,7 @@ export class DOMHost implements Host {
     if (!meta) throw new Error("Branch has no DomMeta");
 
     if (meta.meta.type === "container") {
-      this.#bindings.set(vnode, this.#container as DomNode);
+      this.#bindings.set(vnode, this.#container);
 
       for (const child of vnode.children) {
         this.#container.appendChild(this.#mount(child));
@@ -85,28 +86,27 @@ export class DOMHost implements Host {
       return;
     }
 
-    const parent = at.parent
-      ? (this.#resolve(at.parent) as DomParent)
-      : this.#container;
-    const before = at.before ? (this.#resolve(at.before) as Node) : null;
+    const parent = at.parent ? this.#resolve(at.parent) : this.#container;
+    const before = at.before ? this.#resolve(at.before) : null;
 
     parent.insertBefore(this.#mount(vnode), before);
   }
 
   move(vnode: Branch, at: Anchor): void {
     const parent = this.#parentOf(at);
-    const before = at.before ? (this.#resolve(at.before) as Node) : null;
-    const node = this.#resolve(vnode) as Node;
-    const moveBefore = (
-      parent as { moveBefore?: (n: Node, b: Node | null) => void }
-    ).moveBefore;
+    const before = at.before ? this.#resolve(at.before) : null;
+    const node = this.#resolve(vnode);
 
-    if (moveBefore) moveBefore.call(parent, node, before);
-    else parent.insertBefore(node, before);
+    if (parent.moveBefore) {
+      parent.moveBefore(node, before);
+    } else {
+      parent.insertBefore(node, before);
+    }
   }
 
   remove(vnode: Branch): void {
-    const node = this.#resolve(vnode) as Node;
+    const node = this.#resolve(vnode);
+
     node.parentNode?.removeChild(node);
   }
 
