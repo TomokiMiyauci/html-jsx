@@ -1,5 +1,5 @@
 import { Children } from "./jsx_runtime.ts";
-import { Child } from "./node.ts";
+import { Child, AttributeValue } from "./node.ts";
 import { DOMHost, DomMeta } from "./dom.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
 
@@ -62,15 +62,38 @@ function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
     toBranches(child.children, map),
   );
 
+  const attrs = normalizeAttrs(child.attrs);
+
   map.set(branch, {
     type: "element",
     tagName: child.type,
-    attrs: child.attrs,
+    attrs,
     ref: child.ref,
     properties: child.properties,
   });
 
   return branch;
+}
+
+function normalizeAttrs(
+  attrs: Record<string, AttributeValue>,
+): Record<string, string> {
+  return Object.entries(attrs).reduce<Record<string, string>>(
+    (acc, [key, value]) => {
+      if (typeof value === "string") {
+        acc[key] = value;
+        return acc;
+      }
+
+      if (value === true) {
+        acc[key] = "";
+        return acc;
+      }
+
+      return acc;
+    },
+    {},
+  );
 }
 
 const enum Type {
