@@ -24,7 +24,7 @@ export class Renderer {
   }
 
   render(children: Children): void {
-    const next = Branch.of("#root", toVNodes(children, this.#metas));
+    const next = Branch.of("#root", toBranches(children, this.#metas));
     this.#metas.set(next, { type: "container" });
 
     this.#reconciler.update(next);
@@ -35,24 +35,28 @@ export class Renderer {
   }
 }
 
-function toVNodes(children: Children, map: WeakMap<Branch, DomMeta>): Branch[] {
-  if (Array.isArray(children)) return children.flatMap((c) => toVNodes(c, map));
+function toBranches(
+  children: Children,
+  map: WeakMap<Branch, DomMeta>,
+): Branch[] {
+  if (Array.isArray(children))
+    return children.flatMap((c) => toBranches(c, map));
 
-  return [toVNode(children, map)];
+  return [toBranch(children, map)];
 }
 
-function toVNode(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
+function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
   if (typeof child === "string") {
-    const vnode = Branch.of("#text");
+    const branch = Branch.of("#text");
 
-    map.set(vnode, { type: "text", properties: { data: child } });
+    map.set(branch, { type: "text", properties: { data: child } });
 
-    return vnode;
+    return branch;
   }
 
-  const vnode = Branch.of(child.type, toVNodes(child.children, map));
+  const branch = Branch.of(child.type, toBranches(child.children, map));
 
-  map.set(vnode, {
+  map.set(branch, {
     type: "element",
     tagName: child.type,
     attrs: child.attrs,
@@ -60,5 +64,5 @@ function toVNode(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
     properties: child.properties,
   });
 
-  return vnode;
+  return branch;
 }
