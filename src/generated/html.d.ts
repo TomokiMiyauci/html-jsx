@@ -9,7 +9,8 @@ export type LiteralUnion<T extends string> = T | (string & Record<never, never>)
 export interface HTMLAttributes {
     /**
      * Provides a hint for generating a keyboard shortcut for the current element. This attribute consists of a space-separated list of characters. The browser should use the first one that exists on the computer keyboard layout.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/accesskey
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/accesskey)
      */
     "accesskey"?: AttributeValue;
     
@@ -20,25 +21,29 @@ export interface HTMLAttributes {
      * *   `on` or `sentences`, the first letter of each sentence defaults to a capital letter; all other letters default to lowercase
      * *   `words`, the first letter of each word defaults to a capital letter; all other letters default to lowercase
      * *   `characters`, all letters should default to uppercase
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocapitalize
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocapitalize)
      */
     "autocapitalize"?: AttributeValue;
     
     /**
      * Controls whether autocorrection of editable text is enabled for spelling and/or punctuation errors.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocorrect
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocorrect)
      */
-    "autocorrect"?: LiteralUnion<"on" | "off"> | boolean;
+    "autocorrect"?: LiteralUnion<"on" | "off"> | true;
     
     /**
      * Indicates that an element should be focused on page load, or when the [`<dialog>`](https://developer.mozilla.org/docs/Web/HTML/Element/dialog) that it is part of is displayed.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autofocus
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autofocus)
      */
     "autofocus"?: AttributeValue;
     
     /**
      * A space-separated list of the classes of the element. Classes allows CSS and JavaScript to select and access specific elements via the [class selectors](https://developer.mozilla.org/docs/Web/CSS/Class_selectors) or functions like the method [`Document.getElementsByClassName()`](https://developer.mozilla.org/docs/Web/API/Document/getElementsByClassName "returns an array-like object of all child elements which have all of the given class names.").
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/class
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/class)
      */
     "class"?: AttributeValue;
     
@@ -47,7 +52,8 @@ export interface HTMLAttributes {
      * 
      * *   `true` or the _empty string_, which indicates that the element must be editable;
      * *   `false`, which indicates that the element must not be editable.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/contenteditable
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/contenteditable)
      */
     "contenteditable"?: AttributeValue;
     
@@ -62,18 +68,20 @@ export interface HTMLAttributes {
      * *   `ltr`, which means _left to right_ and is to be used for languages that are written from the left to the right (like English);
      * *   `rtl`, which means _right to left_ and is to be used for languages that are written from the right to the left (like Arabic);
      * *   `auto`, which lets the user agent decide. It uses a basic algorithm as it parses the characters inside the element until it finds a character with a strong directionality, then it applies that directionality to the whole element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/dir
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/dir)
      */
-    "dir"?: LiteralUnion<"ltr" | "rtl" | "auto"> | boolean;
+    "dir"?: LiteralUnion<"ltr" | "rtl" | "auto"> | true;
     
     /**
      * An enumerated attribute indicating whether the element can be dragged, using the [Drag and Drop API](https://developer.mozilla.org/docs/DragDrop/Drag_and_Drop). It can have the following values:
      * 
      * *   `true`, which indicates that the element may be dragged
      * *   `false`, which indicates that the element may not be dragged.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/draggable
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/draggable)
      */
-    "draggable"?: LiteralUnion<"true" | "false"> | boolean;
+    "draggable"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * An enumerated attribute indicating what types of content can be dropped on an element, using the [Drag and Drop API](https://developer.mozilla.org/docs/DragDrop/Drag_and_Drop). It can have the following values:
@@ -86,43 +94,50 @@ export interface HTMLAttributes {
     
     /**
      * An enumerated attribute defining what action label (or icon) to present for the enter key on virtual keyboards.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/enterkeyhint
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/enterkeyhint)
      */
-    "enterkeyhint"?: LiteralUnion<"enter" | "done" | "go" | "next" | "previous" | "search" | "send"> | boolean;
+    "enterkeyhint"?: LiteralUnion<"enter" | "done" | "go" | "next" | "previous" | "search" | "send"> | true;
     
     /**
      * Used to transitively export shadow parts from a nested shadow tree into a containing light tree.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/exportparts
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/exportparts)
      */
     "exportparts"?: AttributeValue;
     
     /**
      * A Boolean attribute indicates that the element is not yet, or is no longer, _relevant_. For example, it can be used to hide elements of the page that can't be used until the login process has been completed. The browser won't render such elements. This attribute must not be used to hide content that could legitimately be shown.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/hidden
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/hidden)
      */
     "hidden"?: AttributeValue;
     
     /**
      * Defines a unique identifier (ID) which must be unique in the whole document. Its purpose is to identify the element when linking (using a fragment identifier), scripting, or styling (with CSS).
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/id
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/id)
      */
     "id"?: AttributeValue;
     
     /**
      * Indicates that the element and all of its flat tree descendants become _inert_. Modal `<dialog>`s generated with [`showModal()`](https://developer.mozilla.org/docs/Web/API/HTMLDialogElement/showModal) escape inertness, meaning that they don't inherit inertness from their ancestors, but can only be made inert by having the `inert` attribute explicitly set on themselves.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inert
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inert)
      */
     "inert"?: AttributeValue;
     
     /**
      * Provides a hint to browsers as to the type of virtual keyboard configuration to use when editing this element or its contents. Used primarily on [`<input>`](https://developer.mozilla.org/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") elements, but is usable on any element while in `[contenteditable](https://developer.mozilla.org/docs/Web/HTML/Global_attributes#attr-contenteditable)` mode.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inputmode
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inputmode)
      */
     "inputmode"?: AttributeValue;
     
     /**
      * Allows you to specify that a standard HTML element should behave like a registered custom built-in element (see [Using custom elements](https://developer.mozilla.org/docs/Web/Web_Components/Using_custom_elements) for more details).
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/is
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/is)
      */
     "is"?: AttributeValue;
     
@@ -153,33 +168,38 @@ export interface HTMLAttributes {
     
     /**
      * Helps define the language of an element: the language that non-editable elements are in, or the language that editable elements should be written in by the user. The attribute contains one “language tag” (made of hyphen-separated “language subtags”) in the format defined in [_Tags for Identifying Languages (BCP47)_](https://www.ietf.org/rfc/bcp/bcp47.txt). [**xml:lang**](#attr-xml:lang) has priority over it.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/lang
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/lang)
      */
     "lang"?: AttributeValue;
     
     /**
      * Defines a cryptographic nonce ("number used once") which can be used by [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/Guides/CSP) to determine whether or not a given fetch will be allowed to proceed for a given element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/nonce
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/nonce)
      */
     "nonce"?: AttributeValue;
     
     /**
      * A space-separated list of the part names of the element. Part names allows CSS to select and style specific elements in a shadow tree via the [`::part`](https://developer.mozilla.org/docs/Web/CSS/::part "The ::part CSS pseudo-element represents any element within a shadow tree that has a matching part attribute.") pseudo-element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/part
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/part)
      */
     "part"?: AttributeValue;
     
     /**
      * Designates an element as a popover element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover)
      */
-    "popover"?: LiteralUnion<"auto" | "hint" | "manual"> | boolean;
+    "popover"?: LiteralUnion<"auto" | "hint" | "manual"> | true;
     
-    "role"?: LiteralUnion<"alert" | "alertdialog" | "button" | "checkbox" | "dialog" | "gridcell" | "link" | "log" | "marquee" | "menuitem" | "menuitemcheckbox" | "menuitemradio" | "option" | "progressbar" | "radio" | "scrollbar" | "searchbox" | "slider" | "spinbutton" | "status" | "switch" | "tab" | "tabpanel" | "textbox" | "timer" | "tooltip" | "treeitem" | "combobox" | "grid" | "listbox" | "menu" | "menubar" | "radiogroup" | "tablist" | "tree" | "treegrid" | "application" | "article" | "cell" | "columnheader" | "definition" | "directory" | "document" | "feed" | "figure" | "group" | "heading" | "img" | "list" | "listitem" | "math" | "none" | "note" | "presentation" | "region" | "row" | "rowgroup" | "rowheader" | "separator" | "table" | "term" | "text" | "toolbar" | "banner" | "complementary" | "contentinfo" | "form" | "main" | "navigation" | "region" | "search" | "doc-abstract" | "doc-acknowledgments" | "doc-afterword" | "doc-appendix" | "doc-backlink" | "doc-biblioentry" | "doc-bibliography" | "doc-biblioref" | "doc-chapter" | "doc-colophon" | "doc-conclusion" | "doc-cover" | "doc-credit" | "doc-credits" | "doc-dedication" | "doc-endnote" | "doc-endnotes" | "doc-epigraph" | "doc-epilogue" | "doc-errata" | "doc-example" | "doc-footnote" | "doc-foreword" | "doc-glossary" | "doc-glossref" | "doc-index" | "doc-introduction" | "doc-noteref" | "doc-notice" | "doc-pagebreak" | "doc-pagelist" | "doc-part" | "doc-preface" | "doc-prologue" | "doc-pullquote" | "doc-qna" | "doc-subtitle" | "doc-tip" | "doc-toc"> | boolean;
+    "role"?: LiteralUnion<"alert" | "alertdialog" | "button" | "checkbox" | "dialog" | "gridcell" | "link" | "log" | "marquee" | "menuitem" | "menuitemcheckbox" | "menuitemradio" | "option" | "progressbar" | "radio" | "scrollbar" | "searchbox" | "slider" | "spinbutton" | "status" | "switch" | "tab" | "tabpanel" | "textbox" | "timer" | "tooltip" | "treeitem" | "combobox" | "grid" | "listbox" | "menu" | "menubar" | "radiogroup" | "tablist" | "tree" | "treegrid" | "application" | "article" | "cell" | "columnheader" | "definition" | "directory" | "document" | "feed" | "figure" | "group" | "heading" | "img" | "list" | "listitem" | "math" | "none" | "note" | "presentation" | "region" | "row" | "rowgroup" | "rowheader" | "separator" | "table" | "term" | "text" | "toolbar" | "banner" | "complementary" | "contentinfo" | "form" | "main" | "navigation" | "region" | "search" | "doc-abstract" | "doc-acknowledgments" | "doc-afterword" | "doc-appendix" | "doc-backlink" | "doc-biblioentry" | "doc-bibliography" | "doc-biblioref" | "doc-chapter" | "doc-colophon" | "doc-conclusion" | "doc-cover" | "doc-credit" | "doc-credits" | "doc-dedication" | "doc-endnote" | "doc-endnotes" | "doc-epigraph" | "doc-epilogue" | "doc-errata" | "doc-example" | "doc-footnote" | "doc-foreword" | "doc-glossary" | "doc-glossref" | "doc-index" | "doc-introduction" | "doc-noteref" | "doc-notice" | "doc-pagebreak" | "doc-pagelist" | "doc-part" | "doc-preface" | "doc-prologue" | "doc-pullquote" | "doc-qna" | "doc-subtitle" | "doc-tip" | "doc-toc"> | true;
     
     /**
      * Assigns a slot in a [shadow DOM](https://developer.mozilla.org/docs/Web/Web_Components/Shadow_DOM) shadow tree to an element: An element with a `slot` attribute is assigned to the slot created by the [`<slot>`](https://developer.mozilla.org/docs/Web/HTML/Element/slot "The HTML <slot> element—part of the Web Components technology suite—is a placeholder inside a web component that you can fill with your own markup, which lets you create separate DOM trees and present them together.") element whose `[name](https://developer.mozilla.org/docs/Web/HTML/Element/slot#attr-name)` attribute's value matches that `slot` attribute's value.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/slot
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/slot)
      */
     "slot"?: AttributeValue;
     
@@ -188,13 +208,15 @@ export interface HTMLAttributes {
      * 
      * *   `true`, which indicates that the element should be, if possible, checked for spelling errors;
      * *   `false`, which indicates that the element should not be checked for spelling errors.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/spellcheck
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/spellcheck)
      */
-    "spellcheck"?: LiteralUnion<"true" | "false"> | boolean;
+    "spellcheck"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Contains [CSS](https://developer.mozilla.org/docs/Web/CSS) styling declarations to be applied to the element. Note that it is recommended for styles to be defined in a separate file or files. This attribute and the [`<style>`](https://developer.mozilla.org/docs/Web/HTML/Element/style "The HTML <style> element contains style information for a document, or part of a document.") element have mainly the purpose of allowing for quick styling, for example for testing purposes.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/style
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/style)
      */
     "style"?: AttributeValue;
     
@@ -204,13 +226,15 @@ export interface HTMLAttributes {
      * *   a _negative value_ means that the element should be focusable, but should not be reachable via sequential keyboard navigation;
      * *   `0` means that the element should be focusable and reachable via sequential keyboard navigation, but its relative order is defined by the platform convention;
      * *   a _positive value_ means that the element should be focusable and reachable via sequential keyboard navigation; the order in which the elements are focused is the increasing value of the [**tabindex**](#attr-tabindex). If several elements share the same tabindex, their relative order follows their relative positions in the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/tabindex
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/tabindex)
      */
     "tabindex"?: AttributeValue;
     
     /**
      * Contains a text representing advisory information related to the element it belongs to. Such information can typically, but not necessarily, be presented to the user as a tooltip.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/title
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/title)
      */
     "title"?: AttributeValue;
     
@@ -219,15 +243,17 @@ export interface HTMLAttributes {
      * 
      * *   empty string and `yes`, which indicates that the element will be translated.
      * *   `no`, which indicates that the element will not be translated.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/translate
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/translate)
      */
-    "translate"?: LiteralUnion<"yes" | "no"> | boolean;
+    "translate"?: LiteralUnion<"yes" | "no"> | true;
     
     /**
      * When specified on an element that the element's content is editable (for example, it is an `<input>` or `<textarea>` element, or an element with the `contenteditable` attribute set), it controls the on-screen virtual keyboard behavior on devices such as tablets, mobile phones, or other devices where a hardware keyboard may not be available.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/virtualkeyboardpolicy
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/virtualkeyboardpolicy)
      */
-    "virtualkeyboardpolicy"?: LiteralUnion<"true" | "false"> | boolean;
+    "virtualkeyboardpolicy"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * The loading of a resource has been aborted.
@@ -562,277 +588,323 @@ export interface HTMLAttributes {
     
     /**
      * Identifies the currently active element when DOM focus is on a [`composite`](https://www.w3.org/TR/wai-aria-1.1/#composite) widget, [`textbox`](https://www.w3.org/TR/wai-aria-1.1/#textbox), [`group`](https://www.w3.org/TR/wai-aria-1.1/#group), or [`application`](https://www.w3.org/TR/wai-aria-1.1/#application).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-activedescendant
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-activedescendant)
      */
     "aria-activedescendant"?: AttributeValue;
     
     /**
      * Indicates whether [assistive technologies](https://www.w3.org/TR/wai-aria-1.1/#dfn-assistive-technology) will present all, or only parts of, the changed region based on the change notifications defined by the [`aria-relevant`](https://www.w3.org/TR/wai-aria-1.1/#aria-relevant) attribute.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-atomic
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-atomic)
      */
-    "aria-atomic"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-atomic"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-autocomplete
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-autocomplete)
      */
-    "aria-autocomplete"?: LiteralUnion<"inline" | "list" | "both" | "none"> | boolean;
+    "aria-autocomplete"?: LiteralUnion<"inline" | "list" | "both" | "none"> | true;
     
     /**
      * Indicates an element is being modified and that assistive technologies _MAY_ want to wait until the modifications are complete before exposing them to the user.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-busy
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-busy)
      */
-    "aria-busy"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-busy"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates the current "checked" [state](https://www.w3.org/TR/wai-aria-1.1/#dfn-state) of checkboxes, radio buttons, and other [widgets](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget). See related [`aria-pressed`](https://www.w3.org/TR/wai-aria-1.1/#aria-pressed) and [`aria-selected`](https://www.w3.org/TR/wai-aria-1.1/#aria-selected).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-checked
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-checked)
      */
-    "aria-checked"?: LiteralUnion<"true" | "false" | "mixed" | "undefined"> | boolean;
+    "aria-checked"?: LiteralUnion<"true" | "false" | "mixed" | "undefined"> | true;
     
     /**
      * Defines the total number of columns in a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-colindex`](https://www.w3.org/TR/wai-aria-1.1/#aria-colindex).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-colcount
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-colcount)
      */
     "aria-colcount"?: AttributeValue;
     
     /**
      * Defines an [element's](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) column index or position with respect to the total number of columns within a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-colcount`](https://www.w3.org/TR/wai-aria-1.1/#aria-colcount) and [`aria-colspan`](https://www.w3.org/TR/wai-aria-1.1/#aria-colspan).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-colindex
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-colindex)
      */
     "aria-colindex"?: AttributeValue;
     
     /**
      * Defines the number of columns spanned by a cell or gridcell within a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-colindex`](https://www.w3.org/TR/wai-aria-1.1/#aria-colindex) and [`aria-rowspan`](https://www.w3.org/TR/wai-aria-1.1/#aria-rowspan).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-colspan
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-colspan)
      */
     "aria-colspan"?: AttributeValue;
     
     /**
      * Identifies the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) whose contents or presence are controlled by the current element. See related [`aria-owns`](https://www.w3.org/TR/wai-aria-1.1/#aria-owns).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-controls
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-controls)
      */
     "aria-controls"?: AttributeValue;
     
     /**
      * Indicates the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) that represents the current item within a container or set of related elements.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-current
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-current)
      */
-    "aria-current"?: LiteralUnion<"page" | "step" | "location" | "date" | "time" | "true" | "false"> | boolean;
+    "aria-current"?: LiteralUnion<"page" | "step" | "location" | "date" | "time" | "true" | "false"> | true;
     
     /**
      * Identifies the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) that describes the [object](https://www.w3.org/TR/wai-aria-1.1/#dfn-object). See related [`aria-labelledby`](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-describedby
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-describedby)
      */
     "aria-describedby"?: AttributeValue;
     
     /**
      * Indicates that the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is [perceivable](https://www.w3.org/TR/wai-aria-1.1/#dfn-perceivable) but disabled, so it is not editable or otherwise [operable](https://www.w3.org/TR/wai-aria-1.1/#dfn-operable). See related [`aria-hidden`](https://www.w3.org/TR/wai-aria-1.1/#aria-hidden) and [`aria-readonly`](https://www.w3.org/TR/wai-aria-1.1/#aria-readonly).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-disabled
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled)
      */
-    "aria-disabled"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-disabled"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * \[Deprecated in ARIA 1.1\] Indicates what functions can be performed when a dragged object is released on the drop target.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-dropeffect
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-dropeffect)
      */
-    "aria-dropeffect"?: LiteralUnion<"copy" | "move" | "link" | "execute" | "popup" | "none"> | boolean;
+    "aria-dropeffect"?: LiteralUnion<"copy" | "move" | "link" | "execute" | "popup" | "none"> | true;
     
     /**
      * Identifies the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) that provides an error message for the [object](https://www.w3.org/TR/wai-aria-1.1/#dfn-object). See related [`aria-invalid`](https://www.w3.org/TR/wai-aria-1.1/#aria-invalid) and [`aria-describedby`](https://www.w3.org/TR/wai-aria-1.1/#aria-describedby).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-errormessage
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-errormessage)
      */
     "aria-errormessage"?: AttributeValue;
     
     /**
      * Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-expanded
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-expanded)
      */
-    "aria-expanded"?: LiteralUnion<"true" | "false" | "undefined"> | boolean;
+    "aria-expanded"?: LiteralUnion<"true" | "false" | "undefined"> | true;
     
     /**
      * Identifies the next [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) in an alternate reading order of content which, at the user's discretion, allows assistive technology to override the general default of reading in document source order.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-flowto
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-flowto)
      */
     "aria-flowto"?: AttributeValue;
     
     /**
      * \[Deprecated in ARIA 1.1\] Indicates an element's "grabbed" [state](https://www.w3.org/TR/wai-aria-1.1/#dfn-state) in a drag-and-drop operation.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-grabbed
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-grabbed)
      */
-    "aria-grabbed"?: LiteralUnion<"true" | "false" | "undefined"> | boolean;
+    "aria-grabbed"?: LiteralUnion<"true" | "false" | "undefined"> | true;
     
     /**
      * Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-haspopup
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-haspopup)
      */
-    "aria-haspopup"?: LiteralUnion<"false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog"> | boolean;
+    "aria-haspopup"?: LiteralUnion<"false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog"> | true;
     
     /**
      * Indicates whether the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is exposed to an accessibility API. See related [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-hidden
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-hidden)
      */
-    "aria-hidden"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-hidden"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates the entered value does not conform to the format expected by the application. See related [`aria-errormessage`](https://www.w3.org/TR/wai-aria-1.1/#aria-errormessage).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-invalid
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-invalid)
      */
-    "aria-invalid"?: LiteralUnion<"grammar" | "false" | "spelling" | "true"> | boolean;
+    "aria-invalid"?: LiteralUnion<"grammar" | "false" | "spelling" | "true"> | true;
     
     /**
      * Defines a string value that labels the current element. See related [`aria-labelledby`](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-label
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-label)
      */
     "aria-label"?: AttributeValue;
     
     /**
      * Identifies the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) that labels the current element. See related [`aria-describedby`](https://www.w3.org/TR/wai-aria-1.1/#aria-describedby).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby)
      */
     "aria-labelledby"?: AttributeValue;
     
     /**
      * Defines the hierarchical level of an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) within a structure.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-level
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-level)
      */
     "aria-level"?: AttributeValue;
     
     /**
      * Indicates that an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) will be updated, and describes the types of updates the [user agents](https://www.w3.org/TR/wai-aria-1.1/#dfn-user-agent), [assistive technologies](https://www.w3.org/TR/wai-aria-1.1/#dfn-assistive-technology), and user can expect from the [live region](https://www.w3.org/TR/wai-aria-1.1/#dfn-live-region).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-live
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-live)
      */
-    "aria-live"?: LiteralUnion<"off" | "polite" | "assertive"> | boolean;
+    "aria-live"?: LiteralUnion<"off" | "polite" | "assertive"> | true;
     
     /**
      * Indicates whether an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is modal when displayed.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-modal
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-modal)
      */
-    "aria-modal"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-modal"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates whether a text box accepts multiple lines of input or only a single line.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-multiline
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-multiline)
      */
-    "aria-multiline"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-multiline"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates that the user may select more than one item from the current selectable descendants.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-multiselectable
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-multiselectable)
      */
-    "aria-multiselectable"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-multiselectable"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-orientation
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-orientation)
      */
-    "aria-orientation"?: LiteralUnion<"vertical" | "horizontal" | "undefined"> | boolean;
+    "aria-orientation"?: LiteralUnion<"vertical" | "horizontal" | "undefined"> | true;
     
     /**
      * Identifies an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) in order to define a visual, functional, or contextual parent/child [relationship](https://www.w3.org/TR/wai-aria-1.1/#dfn-relationship) between DOM elements where the DOM hierarchy cannot be used to represent the relationship. See related [`aria-controls`](https://www.w3.org/TR/wai-aria-1.1/#aria-controls).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-owns
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-owns)
      */
     "aria-owns"?: AttributeValue;
     
     /**
      * Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value. A hint could be a sample value or a brief description of the expected format.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-placeholder
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-placeholder)
      */
     "aria-placeholder"?: AttributeValue;
     
     /**
      * Defines an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element)'s number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related [`aria-setsize`](https://www.w3.org/TR/wai-aria-1.1/#aria-setsize).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-posinset
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-posinset)
      */
     "aria-posinset"?: AttributeValue;
     
     /**
      * Indicates the current "pressed" [state](https://www.w3.org/TR/wai-aria-1.1/#dfn-state) of toggle buttons. See related [`aria-checked`](https://www.w3.org/TR/wai-aria-1.1/#aria-checked) and [`aria-selected`](https://www.w3.org/TR/wai-aria-1.1/#aria-selected).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-pressed
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-pressed)
      */
-    "aria-pressed"?: LiteralUnion<"true" | "false" | "mixed" | "undefined"> | boolean;
+    "aria-pressed"?: LiteralUnion<"true" | "false" | "mixed" | "undefined"> | true;
     
     /**
      * Indicates that the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is not editable, but is otherwise [operable](https://www.w3.org/TR/wai-aria-1.1/#dfn-operable). See related [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-readonly
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-readonly)
      */
-    "aria-readonly"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-readonly"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified. See related [`aria-atomic`](https://www.w3.org/TR/wai-aria-1.1/#aria-atomic).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-relevant
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-relevant)
      */
-    "aria-relevant"?: LiteralUnion<"additions" | "removals" | "text" | "all" | "additions text"> | boolean;
+    "aria-relevant"?: LiteralUnion<"additions" | "removals" | "text" | "all" | "additions text"> | true;
     
     /**
      * Indicates that user input is required on the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) before a form may be submitted.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-required
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-required)
      */
-    "aria-required"?: LiteralUnion<"true" | "false"> | boolean;
+    "aria-required"?: LiteralUnion<"true" | "false"> | true;
     
     /**
      * Defines a human-readable, author-localized description for the [role](https://www.w3.org/TR/wai-aria-1.1/#dfn-role) of an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-roledescription
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-roledescription)
      */
     "aria-roledescription"?: AttributeValue;
     
     /**
      * Defines the total number of rows in a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-rowindex`](https://www.w3.org/TR/wai-aria-1.1/#aria-rowindex).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-rowcount
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-rowcount)
      */
     "aria-rowcount"?: AttributeValue;
     
     /**
      * Defines an [element's](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) row index or position with respect to the total number of rows within a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-rowcount`](https://www.w3.org/TR/wai-aria-1.1/#aria-rowcount) and [`aria-rowspan`](https://www.w3.org/TR/wai-aria-1.1/#aria-rowspan).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-rowindex
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-rowindex)
      */
     "aria-rowindex"?: AttributeValue;
     
     /**
      * Defines the number of rows spanned by a cell or gridcell within a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-rowindex`](https://www.w3.org/TR/wai-aria-1.1/#aria-rowindex) and [`aria-colspan`](https://www.w3.org/TR/wai-aria-1.1/#aria-colspan).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-rowspan
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-rowspan)
      */
     "aria-rowspan"?: AttributeValue;
     
     /**
      * Indicates the current "selected" [state](https://www.w3.org/TR/wai-aria-1.1/#dfn-state) of various [widgets](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget). See related [`aria-checked`](https://www.w3.org/TR/wai-aria-1.1/#aria-checked) and [`aria-pressed`](https://www.w3.org/TR/wai-aria-1.1/#aria-pressed).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-selected
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
      */
-    "aria-selected"?: LiteralUnion<"true" | "false" | "undefined"> | boolean;
+    "aria-selected"?: LiteralUnion<"true" | "false" | "undefined"> | true;
     
     /**
      * Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related [`aria-posinset`](https://www.w3.org/TR/wai-aria-1.1/#aria-posinset).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-setsize
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-setsize)
      */
     "aria-setsize"?: AttributeValue;
     
     /**
      * Indicates if items in a table or grid are sorted in ascending or descending order.
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-sort
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-sort)
      */
-    "aria-sort"?: LiteralUnion<"ascending" | "descending" | "none" | "other"> | boolean;
+    "aria-sort"?: LiteralUnion<"ascending" | "descending" | "none" | "other"> | true;
     
     /**
      * Defines the maximum allowed value for a range [widget](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-valuemax
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-valuemax)
      */
     "aria-valuemax"?: AttributeValue;
     
     /**
      * Defines the minimum allowed value for a range [widget](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-valuemin
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-valuemin)
      */
     "aria-valuemin"?: AttributeValue;
     
     /**
      * Defines the current value for a range [widget](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget). See related [`aria-valuetext`](https://www.w3.org/TR/wai-aria-1.1/#aria-valuetext).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-valuenow
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-valuenow)
      */
     "aria-valuenow"?: AttributeValue;
     
     /**
      * Defines the human readable text alternative of [`aria-valuenow`](https://www.w3.org/TR/wai-aria-1.1/#aria-valuenow) for a range [widget](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget).
-     * @see WAI-ARIA Reference: https://www.w3.org/TR/wai-aria-1.1/#aria-valuetext
+     * 
+     * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-valuetext)
      */
     "aria-valuetext"?: AttributeValue;
     
@@ -850,7 +922,8 @@ export interface HTMLAttributes {
 export interface IntrinsicElements {
     /**
      * The html element represents the root of an HTML document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/html
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/html)
      */
     "html": HTMLAttributes & {
         /**
@@ -871,7 +944,8 @@ export interface IntrinsicElements {
     
     /**
      * The head element represents a collection of metadata for the Document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/head
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/head)
      */
     "head": HTMLAttributes & {
         /**
@@ -882,13 +956,15 @@ export interface IntrinsicElements {
     
     /**
      * The title element represents the document's title or name. Authors should use titles that identify their documents even when they are used out of context, for example in a user's history or bookmarks, or in search results. The document's title is often different from its first heading, since the first heading does not have to stand alone when taken out of context.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/title
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/title)
      */
     "title": HTMLAttributes;
     
     /**
      * The base element allows authors to specify the document base URL for the purposes of resolving relative URLs, and the name of the default browsing context for the purposes of following hyperlinks. The element does not represent any content beyond this information.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/base
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/base)
      */
     "base": HTMLAttributes & {
         /**
@@ -906,12 +982,13 @@ export interface IntrinsicElements {
          * 
          * If this attribute is specified, this element must come before any other elements with attributes whose values are URLs.
          */
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | boolean;
+        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
     };
     
     /**
      * The link element allows authors to link their document to other resources.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/link
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/link)
      */
     "link": HTMLAttributes & {
         /**
@@ -932,7 +1009,7 @@ export interface IntrinsicElements {
          * 
          * If the attribute is not present, the resource is fetched without a [CORS](https://developer.mozilla.org/en-US/docs/Glossary/CORS "CORS: CORS (Cross-Origin Resource Sharing) is a system, consisting of transmitting HTTP headers, that determines whether browsers block frontend JavaScript code from accessing responses for cross-origin requests.") request (i.e. without sending the `Origin` HTTP header), preventing its non-tainted usage. If invalid, it is handled as if the enumerated keyword **anonymous** was used. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_settings_attributes) for additional information.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | boolean;
+        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
         
         /**
          * This attribute names a relationship of the linked document to the current document. The attribute must be a space-separated list of the [link types values](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types).
@@ -1004,7 +1081,8 @@ export interface IntrinsicElements {
     
     /**
      * The meta element represents various kinds of metadata that cannot be expressed using the title, base, link, style, and script elements.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/meta
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/meta)
      */
     "meta": HTMLAttributes & {
         /**
@@ -1283,7 +1361,8 @@ export interface IntrinsicElements {
     
     /**
      * The style element allows authors to embed style information in their documents. The style element is one of several inputs to the styling processing model. The element does not represent content for the user.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/style
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/style)
      */
     "style": HTMLAttributes & {
         /**
@@ -1301,7 +1380,8 @@ export interface IntrinsicElements {
     
     /**
      * The body element represents the content of the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/body
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/body)
      */
     "body": HTMLAttributes & {
         /**
@@ -1426,91 +1506,106 @@ export interface IntrinsicElements {
     
     /**
      * The article element represents a complete, or self-contained, composition in a document, page, application, or site and that is, in principle, independently distributable or reusable, e.g. in syndication. This could be a forum post, a magazine or newspaper article, a blog entry, a user-submitted comment, an interactive widget or gadget, or any other independent item of content. Each article should be identified, typically by including a heading (h1–h6 element) as a child of the article element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/article
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/article)
      */
     "article": HTMLAttributes;
     
     /**
      * The section element represents a generic section of a document or application. A section, in this context, is a thematic grouping of content. Each section should be identified, typically by including a heading ( h1- h6 element) as a child of the section element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/section
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/section)
      */
     "section": HTMLAttributes;
     
     /**
      * The nav element represents a section of a page that links to other pages or to parts within the page: a section with navigation links.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/nav
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/nav)
      */
     "nav": HTMLAttributes;
     
     /**
      * The aside element represents a section of a page that consists of content that is tangentially related to the content around the aside element, and which could be considered separate from that content. Such sections are often represented as sidebars in printed typography.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/aside
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/aside)
      */
     "aside": HTMLAttributes;
     
     /**
      * The h1 element represents a section heading.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements)
      */
     "h1": HTMLAttributes;
     
     /**
      * The h2 element represents a section heading.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements)
      */
     "h2": HTMLAttributes;
     
     /**
      * The h3 element represents a section heading.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements)
      */
     "h3": HTMLAttributes;
     
     /**
      * The h4 element represents a section heading.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements)
      */
     "h4": HTMLAttributes;
     
     /**
      * The h5 element represents a section heading.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements)
      */
     "h5": HTMLAttributes;
     
     /**
      * The h6 element represents a section heading.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/Heading_Elements)
      */
     "h6": HTMLAttributes;
     
     /**
      * The header element represents introductory content for its nearest ancestor sectioning content or sectioning root element. A header typically contains a group of introductory or navigational aids. When the nearest ancestor sectioning content or sectioning root element is the body element, then it applies to the whole page.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/header
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/header)
      */
     "header": HTMLAttributes;
     
     /**
      * The footer element represents a footer for its nearest ancestor sectioning content or sectioning root element. A footer typically contains information about its section such as who wrote it, links to related documents, copyright data, and the like.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/footer
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/footer)
      */
     "footer": HTMLAttributes;
     
     /**
      * The address element represents the contact information for its nearest article or body element ancestor. If that is the body element, then the contact information applies to the document as a whole.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/address
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/address)
      */
     "address": HTMLAttributes;
     
     /**
      * The p element represents a paragraph.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/p
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/p)
      */
     "p": HTMLAttributes;
     
     /**
      * The hr element represents a paragraph-level thematic break, e.g. a scene change in a story, or a transition to another topic within a section of a reference book.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/hr
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/hr)
      */
     "hr": HTMLAttributes & {
         /**
@@ -1541,7 +1636,8 @@ export interface IntrinsicElements {
     
     /**
      * The pre element represents a block of preformatted text, in which structure is represented by typographic conventions rather than by elements.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/pre
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/pre)
      */
     "pre": HTMLAttributes & {
         /**
@@ -1562,7 +1658,8 @@ export interface IntrinsicElements {
     
     /**
      * The blockquote element represents content that is quoted from another source, optionally with a citation which must be within a footer or cite element, and optionally with in-line changes such as annotations and abbreviations.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/blockquote
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/blockquote)
      */
     "blockquote": HTMLAttributes & {
         /**
@@ -1573,7 +1670,8 @@ export interface IntrinsicElements {
     
     /**
      * The ol element represents a list of items, where the items have been intentionally ordered, such that changing the order would change the meaning of the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ol
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ol)
      */
     "ol": HTMLAttributes & {
         /**
@@ -1603,7 +1701,7 @@ export interface IntrinsicElements {
          * 
          * Unless the value of the list number matters (e.g. in legal or technical documents where items are to be referenced by their number/letter), the CSS [`list-style-type`](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-type "The list-style-type CSS property sets the marker (such as a disc, character, or custom counter style) of a list item element.") property should be used instead.
          */
-        "type"?: LiteralUnion<"1" | "a" | "A" | "i" | "I"> | boolean;
+        "type"?: LiteralUnion<"1" | "a" | "A" | "i" | "I"> | true;
         
         /**
          * This Boolean attribute hints that the list should be rendered in a compact style. The interpretation of this attribute depends on the user agent and it doesn't work in all browsers.
@@ -1615,7 +1713,8 @@ export interface IntrinsicElements {
     
     /**
      * The ul element represents a list of items, where the order of the items is not important — that is, where changing the order would not materially change the meaning of the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ul
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ul)
      */
     "ul": HTMLAttributes & {
         /**
@@ -1628,7 +1727,8 @@ export interface IntrinsicElements {
     
     /**
      * The li element represents a list item. If its parent element is an ol, ul, or menu element, then the element is an item of the parent element's list, as defined for those elements. Otherwise, the list item has no defined list-related relationship to any other li element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/li
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/li)
      */
     "li": HTMLAttributes & {
         /**
@@ -1658,19 +1758,22 @@ export interface IntrinsicElements {
     
     /**
      * The dl element represents an association list consisting of zero or more name-value groups (a description list). A name-value group consists of one or more names (dt elements) followed by one or more values (dd elements), ignoring any nodes other than dt and dd elements. Within a single dl element, there should not be more than one dt element for each name.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dl
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dl)
      */
     "dl": HTMLAttributes;
     
     /**
      * The dt element represents the term, or name, part of a term-description group in a description list (dl element).
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dt
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dt)
      */
     "dt": HTMLAttributes;
     
     /**
      * The dd element represents the description, definition, or value, part of a term-description group in a description list (dl element).
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dd
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dd)
      */
     "dd": HTMLAttributes & {
         /**
@@ -1681,31 +1784,36 @@ export interface IntrinsicElements {
     
     /**
      * The figure element represents some flow content, optionally with a caption, that is self-contained (like a complete sentence) and is typically referenced as a single unit from the main flow of the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/figure
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/figure)
      */
     "figure": HTMLAttributes;
     
     /**
      * The figcaption element represents a caption or legend for the rest of the contents of the figcaption element's parent figure element, if any.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/figcaption
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/figcaption)
      */
     "figcaption": HTMLAttributes;
     
     /**
      * The main element represents the main content of the body of a document or application. The main content area consists of content that is directly related to or expands upon the central topic of a document or central functionality of an application.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/main
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/main)
      */
     "main": HTMLAttributes;
     
     /**
      * The div element has no special meaning at all. It represents its children. It can be used with the class, lang, and title attributes to mark up semantics common to a group of consecutive elements.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/div
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/div)
      */
     "div": HTMLAttributes;
     
     /**
      * If the a element has an href attribute, then it represents a hyperlink (a hypertext anchor) labeled by its contents.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/a
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/a)
      */
     "a": HTMLAttributes & {
         /**
@@ -1728,7 +1836,7 @@ export interface IntrinsicElements {
          * 
          * **Note:** Linking to another page using `target="_blank"` will run the new page on the same process as your page. If the new page is executing expensive JS, your page's performance may suffer. To avoid this use `rel="noopener"`.
          */
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | boolean;
+        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
         
         /**
          * This attribute instructs browsers to download a URL instead of navigating to it, so the user will be prompted to save it as a local file. If the attribute has a value, it is used as the pre-filled file name in the Save prompt (the user can still change the file name if they want). There are no restrictions on allowed values, though `/` and `\` are converted to underscores. Most file systems limit some punctuation in file names, and browsers will adjust the suggested name accordingly.
@@ -1777,37 +1885,43 @@ export interface IntrinsicElements {
     
     /**
      * The em element represents stress emphasis of its contents.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/em
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/em)
      */
     "em": HTMLAttributes;
     
     /**
      * The strong element represents strong importance, seriousness, or urgency for its contents.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/strong
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/strong)
      */
     "strong": HTMLAttributes;
     
     /**
      * The small element represents side comments such as small print.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/small
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/small)
      */
     "small": HTMLAttributes;
     
     /**
      * The s element represents contents that are no longer accurate or no longer relevant.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/s
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/s)
      */
     "s": HTMLAttributes;
     
     /**
      * The cite element represents a reference to a creative work. It must include the title of the work or the name of the author(person, people or organization) or an URL reference, or a reference in abbreviated form as per the conventions used for the addition of citation metadata.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/cite
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/cite)
      */
     "cite": HTMLAttributes;
     
     /**
      * The q element represents some phrasing content quoted from another source.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/q
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/q)
      */
     "q": HTMLAttributes & {
         /**
@@ -1818,43 +1932,50 @@ export interface IntrinsicElements {
     
     /**
      * The dfn element represents the defining instance of a term. The paragraph, description list group, or section that is the nearest ancestor of the dfn element must also contain the definition(s) for the term given by the dfn element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dfn
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dfn)
      */
     "dfn": HTMLAttributes;
     
     /**
      * The abbr element represents an abbreviation or acronym, optionally with its expansion. The title attribute may be used to provide an expansion of the abbreviation. The attribute, if specified, must contain an expansion of the abbreviation, and nothing else.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/abbr
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/abbr)
      */
     "abbr": HTMLAttributes;
     
     /**
      * The ruby element allows one or more spans of phrasing content to be marked with ruby annotations. Ruby annotations are short runs of text presented alongside base text, primarily used in East Asian typography as a guide for pronunciation or to include other annotations. In Japanese, this form of typography is also known as furigana. Ruby text can appear on either side, and sometimes both sides, of the base text, and it is possible to control its position using CSS. A more complete introduction to ruby can be found in the Use Cases & Exploratory Approaches for Ruby Markup document as well as in CSS Ruby Module Level 1. [RUBY-UC] [CSSRUBY]
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ruby
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ruby)
      */
     "ruby": HTMLAttributes;
     
     /**
      * The rb element marks the base text component of a ruby annotation. When it is the child of a ruby element, it doesn't represent anything itself, but its parent ruby element uses it as part of determining what it represents.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/rb
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/rb)
      */
     "rb": HTMLAttributes;
     
     /**
      * The rt element marks the ruby text component of a ruby annotation. When it is the child of a ruby element or of an rtc element that is itself the child of a ruby element, it doesn't represent anything itself, but its ancestor ruby element uses it as part of determining what it represents.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/rt
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/rt)
      */
     "rt": HTMLAttributes;
     
     /**
      * The rp element is used to provide fallback text to be shown by user agents that don't support ruby annotations. One widespread convention is to provide parentheses around the ruby text component of a ruby annotation.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/rp
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/rp)
      */
     "rp": HTMLAttributes;
     
     /**
      * The time element represents its contents, along with a machine-readable form of those contents in the datetime attribute. The kind of content is limited to various kinds of dates, times, time-zone offsets, and durations, as described below.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/time
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/time)
      */
     "time": HTMLAttributes & {
         /**
@@ -1865,85 +1986,99 @@ export interface IntrinsicElements {
     
     /**
      * The code element represents a fragment of computer code. This could be an XML element name, a file name, a computer program, or any other string that a computer would recognize.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/code
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/code)
      */
     "code": HTMLAttributes;
     
     /**
      * The var element represents a variable. This could be an actual variable in a mathematical expression or programming context, an identifier representing a constant, a symbol identifying a physical quantity, a function parameter, or just be a term used as a placeholder in prose.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/var
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/var)
      */
     "var": HTMLAttributes;
     
     /**
      * The samp element represents sample or quoted output from another program or computing system.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/samp
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/samp)
      */
     "samp": HTMLAttributes;
     
     /**
      * The kbd element represents user input (typically keyboard input, although it may also be used to represent other input, such as voice commands).
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/kbd
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/kbd)
      */
     "kbd": HTMLAttributes;
     
     /**
      * The sub element represents a subscript.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/sub
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/sub)
      */
     "sub": HTMLAttributes;
     
     /**
      * The sup element represents a superscript.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/sup
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/sup)
      */
     "sup": HTMLAttributes;
     
     /**
      * The i element represents a span of text in an alternate voice or mood, or otherwise offset from the normal prose in a manner indicating a different quality of text, such as a taxonomic designation, a technical term, an idiomatic phrase from another language, transliteration, a thought, or a ship name in Western texts.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/i
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/i)
      */
     "i": HTMLAttributes;
     
     /**
      * The b element represents a span of text to which attention is being drawn for utilitarian purposes without conveying any extra importance and with no implication of an alternate voice or mood, such as key words in a document abstract, product names in a review, actionable words in interactive text-driven software, or an article lede.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/b
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/b)
      */
     "b": HTMLAttributes;
     
     /**
      * The u element represents a span of text with an unarticulated, though explicitly rendered, non-textual annotation, such as labeling the text as being a proper name in Chinese text (a Chinese proper name mark), or labeling the text as being misspelt.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/u
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/u)
      */
     "u": HTMLAttributes;
     
     /**
      * The mark element represents a run of text in one document marked or highlighted for reference purposes, due to its relevance in another context. When used in a quotation or other block of text referred to from the prose, it indicates a highlight that was not originally present but which has been added to bring the reader's attention to a part of the text that might not have been considered important by the original author when the block was originally written, but which is now under previously unexpected scrutiny. When used in the main prose of a document, it indicates a part of the document that has been highlighted due to its likely relevance to the user's current activity.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/mark
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/mark)
      */
     "mark": HTMLAttributes;
     
     /**
      * The bdi element represents a span of text that is to be isolated from its surroundings for the purposes of bidirectional text formatting. [BIDI]
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/bdi
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/bdi)
      */
     "bdi": HTMLAttributes;
     
     /**
      * The bdo element represents explicit text directionality formatting control for its children. It allows authors to override the Unicode bidirectional algorithm by explicitly specifying a direction override. [BIDI]
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/bdo
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/bdo)
      */
     "bdo": HTMLAttributes;
     
     /**
      * The span element doesn't mean anything on its own, but can be useful when used together with the global attributes, e.g. class, lang, or dir. It represents its children.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/span
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/span)
      */
     "span": HTMLAttributes;
     
     /**
      * The br element represents a line break.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/br
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/br)
      */
     "br": HTMLAttributes & {
         /**
@@ -1954,13 +2089,15 @@ export interface IntrinsicElements {
     
     /**
      * The wbr element represents a line break opportunity.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/wbr
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/wbr)
      */
     "wbr": HTMLAttributes;
     
     /**
      * The ins element represents an addition to the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ins
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/ins)
      */
     "ins": HTMLAttributes & {
         /**
@@ -1976,7 +2113,8 @@ export interface IntrinsicElements {
     
     /**
      * The del element represents a removal from the document.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/del
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/del)
      */
     "del": HTMLAttributes & {
         /**
@@ -1992,13 +2130,15 @@ export interface IntrinsicElements {
     
     /**
      * The picture element is a container which provides multiple sources to its contained img element to allow authors to declaratively control or give hints to the user agent about which image resource to use, based on the screen pixel density, viewport size, image format, and other factors. It represents its children.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/picture
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/picture)
      */
     "picture": HTMLAttributes;
     
     /**
      * An img element represents an image.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/img
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/img)
      */
     "img": HTMLAttributes & {
         /**
@@ -2043,7 +2183,7 @@ export interface IntrinsicElements {
          * 
          * If the attribute is not present, the resource is fetched without a CORS request (i.e., without sending the `Origin` HTTP header), preventing its non-tainted usage in [`<canvas>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas "Use the HTML <canvas> element with either the canvas scripting API or the WebGL API to draw graphics and animations.") elements. If invalid, it is handled as if the `anonymous` value was used. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/HTML/CORS_settings_attributes) for additional information.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | boolean;
+        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
         
         /**
          * The partial URL (starting with '#') of an [image map](https://developer.mozilla.org/en-US/docs/HTML/Element/map) associated with the element.
@@ -2083,17 +2223,17 @@ export interface IntrinsicElements {
          * 
          * Default mode, which indicates no preference for the decoding mode. The browser decides what is best for the user.
          */
-        "decoding"?: LiteralUnion<"sync" | "async" | "auto"> | boolean;
+        "decoding"?: LiteralUnion<"sync" | "async" | "auto"> | true;
         
         /**
          * Indicates how the browser should load the image.
          */
-        "loading"?: LiteralUnion<"eager" | "lazy"> | boolean;
+        "loading"?: LiteralUnion<"eager" | "lazy"> | true;
         
         /**
          * Provides a hint of the relative priority to use when fetching the image.
          */
-        "fetchpriority"?: LiteralUnion<"high" | "low" | "auto"> | boolean;
+        "fetchpriority"?: LiteralUnion<"high" | "low" | "auto"> | true;
         
         /**
          * A string indicating which referrer to use when fetching the resource:
@@ -2104,7 +2244,7 @@ export interface IntrinsicElements {
          * *   `origin-when-cross-origin:` Navigating to other origins will limit the included referral data to the scheme, the host and the port, while navigating from the same origin will include the referrer's full path.
          * *   `unsafe-url:` The `Referer` header will include the origin and the path, but not the fragment, password, or username. This case is unsafe because it can leak origins and paths from TLS-protected resources to insecure origins.
          */
-        "referrerpolicy"?: LiteralUnion<"no-referrer" | "no-referrer-when-downgrade" | "origin" | "origin-when-cross-origin" | "same-origin" | "strict-origin" | "strict-origin-when-cross-origin" | "unsafe-url"> | boolean;
+        "referrerpolicy"?: LiteralUnion<"no-referrer" | "no-referrer-when-downgrade" | "origin" | "origin-when-cross-origin" | "same-origin" | "strict-origin" | "strict-origin-when-cross-origin" | "unsafe-url"> | true;
         
         /**
          * A list of one or more strings separated by commas indicating a set of source sizes. Each source size consists of:
@@ -2133,7 +2273,8 @@ export interface IntrinsicElements {
     
     /**
      * The iframe element represents a nested browsing context.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/iframe
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/iframe)
      */
     "iframe": HTMLAttributes & {
         /**
@@ -2173,7 +2314,7 @@ export interface IntrinsicElements {
          * *   Sandboxing is useless if the attacker can display content outside a sandboxed `iframe` — such as if the viewer opens the frame in a new tab. Such content should be also served from a _separate origin_ to limit potential damage.
          * *   The `sandbox` attribute is unsupported in Internet Explorer 9 and earlier.
          */
-        "sandbox"?: LiteralUnion<"allow-forms" | "allow-modals" | "allow-pointer-lock" | "allow-popups" | "allow-popups-to-escape-sandbox" | "allow-same-origin" | "allow-scripts" | "allow-top-navigation"> | boolean;
+        "sandbox"?: LiteralUnion<"allow-forms" | "allow-modals" | "allow-pointer-lock" | "allow-popups" | "allow-popups-to-escape-sandbox" | "allow-same-origin" | "allow-scripts" | "allow-top-navigation"> | true;
         
         "seamless"?: AttributeValue;
         
@@ -2242,7 +2383,8 @@ export interface IntrinsicElements {
     
     /**
      * The embed element provides an integration point for an external (typically non-HTML) application or interactive content.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/embed
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/embed)
      */
     "embed": HTMLAttributes & {
         /**
@@ -2268,7 +2410,8 @@ export interface IntrinsicElements {
     
     /**
      * The object element can represent an external resource, which, depending on the type of the resource, will either be treated as an image, as a nested browsing context, or as an external resource to be processed by a plugin.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/object
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/object)
      */
     "object": HTMLAttributes & {
         /**
@@ -2349,7 +2492,8 @@ export interface IntrinsicElements {
     
     /**
      * The param element defines parameters for plugins invoked by object elements. It does not represent anything on its own.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/param
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/param)
      */
     "param": HTMLAttributes & {
         /**
@@ -2379,16 +2523,17 @@ export interface IntrinsicElements {
     
     /**
      * A video element is used for playing videos or movies, and audio files with captions.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/video
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/video)
      */
     "video": HTMLAttributes & {
         "src"?: AttributeValue;
         
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | boolean;
+        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
         
         "poster"?: AttributeValue;
         
-        "preload"?: LiteralUnion<"none" | "metadata" | "auto"> | boolean;
+        "preload"?: LiteralUnion<"none" | "metadata" | "auto"> | true;
         
         /**
          * A Boolean attribute; if specified, the video automatically begins to play back as soon as it can do so without stopping to finish loading the data.
@@ -2415,7 +2560,8 @@ export interface IntrinsicElements {
     
     /**
      * An audio element represents a sound or audio stream.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/audio
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/audio)
      */
     "audio": HTMLAttributes & {
         /**
@@ -2436,7 +2582,7 @@ export interface IntrinsicElements {
          * 
          * When not present, the resource is fetched without a CORS request (i.e. without sending the `Origin:` HTTP header), preventing its non-tainted used in [`<canvas>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas "Use the HTML <canvas> element with either the canvas scripting API or the WebGL API to draw graphics and animations.") elements. If invalid, it is handled as if the enumerated keyword **anonymous** was used. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/HTML/CORS_settings_attributes) for additional information.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | boolean;
+        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
         
         /**
          * This enumerated attribute is intended to provide a hint to the browser about what the author thinks will lead to the best user experience. It may have one of the following values:
@@ -2453,7 +2599,7 @@ export interface IntrinsicElements {
          * *   The `autoplay` attribute has precedence over `preload`. If `autoplay` is specified, the browser would obviously need to start downloading the audio for playback.
          * *   The browser is not forced by the specification to follow the value of this attribute; it is a mere hint.
          */
-        "preload"?: LiteralUnion<"none" | "metadata" | "auto"> | boolean;
+        "preload"?: LiteralUnion<"none" | "metadata" | "auto"> | true;
         
         /**
          * A Boolean attribute: if specified, the audio will automatically begin playback as soon as it can do so, without waiting for the entire audio file to finish downloading.
@@ -2482,7 +2628,8 @@ export interface IntrinsicElements {
     
     /**
      * The source element allows authors to specify multiple alternative media resources for media elements. It does not represent anything on its own.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/source
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/source)
      */
     "source": HTMLAttributes & {
         /**
@@ -2522,7 +2669,8 @@ export interface IntrinsicElements {
     
     /**
      * The track element allows authors to specify explicit external timed text tracks for media elements. It does not represent anything on its own.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/track
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/track)
      */
     "track": HTMLAttributes & {
         /**
@@ -2548,7 +2696,7 @@ export interface IntrinsicElements {
          * *   `metadata`
          *     *   Tracks used by scripts. Not visible to the user.
          */
-        "kind"?: LiteralUnion<"subtitles" | "captions" | "descriptions" | "chapters" | "metadata"> | boolean;
+        "kind"?: LiteralUnion<"subtitles" | "captions" | "descriptions" | "chapters" | "metadata"> | true;
         
         /**
          * A user-readable title of the text track which is used by the browser when listing available text tracks.
@@ -2568,7 +2716,8 @@ export interface IntrinsicElements {
     
     /**
      * The map element, in conjunction with an img element and any area element descendants, defines an image map. The element represents its children.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/map
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/map)
      */
     "map": HTMLAttributes & {
         /**
@@ -2579,18 +2728,19 @@ export interface IntrinsicElements {
     
     /**
      * The area element represents either a hyperlink with some text and a corresponding area on an image map, or a dead area on an image map.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/area
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/area)
      */
     "area": HTMLAttributes & {
         "alt"?: AttributeValue;
         
         "coords"?: AttributeValue;
         
-        "shape"?: LiteralUnion<"circle" | "default" | "poly" | "rect"> | boolean;
+        "shape"?: LiteralUnion<"circle" | "default" | "poly" | "rect"> | true;
         
         "href"?: AttributeValue;
         
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | boolean;
+        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
         
         "download"?: AttributeValue;
         
@@ -2605,7 +2755,8 @@ export interface IntrinsicElements {
     
     /**
      * The table element represents data with more than one dimension, in the form of a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/table
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/table)
      */
     "table": HTMLAttributes & {
         "border"?: AttributeValue;
@@ -2627,7 +2778,8 @@ export interface IntrinsicElements {
     
     /**
      * The caption element represents the title of the table that is its parent, if it has a parent and that is a table element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/caption
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/caption)
      */
     "caption": HTMLAttributes & {
         /**
@@ -2656,7 +2808,8 @@ export interface IntrinsicElements {
     
     /**
      * The colgroup element represents a group of one or more columns in the table that is its parent, if it has a parent and that is a table element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/colgroup
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/colgroup)
      */
     "colgroup": HTMLAttributes & {
         "span"?: AttributeValue;
@@ -2685,7 +2838,8 @@ export interface IntrinsicElements {
     
     /**
      * If a col element has a parent and that is a colgroup element that itself has a parent that is a table element, then the col element represents one or more columns in the column group represented by that colgroup.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/col
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/col)
      */
     "col": HTMLAttributes & {
         "span"?: AttributeValue;
@@ -2714,7 +2868,8 @@ export interface IntrinsicElements {
     
     /**
      * The tbody element represents a block of rows that consist of a body of data for the parent table element, if the tbody element has a parent and it is a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/tbody
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/tbody)
      */
     "tbody": HTMLAttributes & {
         /**
@@ -2738,7 +2893,8 @@ export interface IntrinsicElements {
     
     /**
      * The thead element represents the block of rows that consist of the column labels (headers) for the parent table element, if the thead element has a parent and it is a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/thead
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/thead)
      */
     "thead": HTMLAttributes & {
         /**
@@ -2762,7 +2918,8 @@ export interface IntrinsicElements {
     
     /**
      * The tfoot element represents the block of rows that consist of the column summaries (footers) for the parent table element, if the tfoot element has a parent and it is a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/tfoot
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/tfoot)
      */
     "tfoot": HTMLAttributes & {
         /**
@@ -2786,7 +2943,8 @@ export interface IntrinsicElements {
     
     /**
      * The tr element represents a row of cells in a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/tr
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/tr)
      */
     "tr": HTMLAttributes & {
         /**
@@ -2821,7 +2979,8 @@ export interface IntrinsicElements {
     
     /**
      * The td element represents a data cell in a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/td
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/td)
      */
     "td": HTMLAttributes & {
         "colspan"?: AttributeValue;
@@ -2936,7 +3095,8 @@ export interface IntrinsicElements {
     
     /**
      * The th element represents a header cell in a table.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/th
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/th)
      */
     "th": HTMLAttributes & {
         "colspan"?: AttributeValue;
@@ -2945,7 +3105,7 @@ export interface IntrinsicElements {
         
         "headers"?: AttributeValue;
         
-        "scope"?: LiteralUnion<"row" | "col" | "rowgroup" | "colgroup"> | boolean;
+        "scope"?: LiteralUnion<"row" | "col" | "rowgroup" | "colgroup"> | true;
         
         "sorted"?: AttributeValue;
         
@@ -3053,7 +3213,8 @@ export interface IntrinsicElements {
     
     /**
      * The form element represents a collection of form-associated elements, some of which can represent editable values that can be submitted to a server for processing.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/form
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/form)
      */
     "form": HTMLAttributes & {
         /**
@@ -3076,7 +3237,7 @@ export interface IntrinsicElements {
          * For most modern browsers (including Firefox 38+, Google Chrome 34+, IE 11+) setting the autocomplete attribute will not prevent a browser's password manager from asking the user if they want to store login fields (username and password), if the user permits the storage the browser will autofill the login the next time the user visits the page. See [The autocomplete attribute and login fields](https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning_off_form_autocompletion#The_autocomplete_attribute_and_login_fields).
          * **Note:** If you set `autocomplete` to `off` in a form because the document provides its own auto-completion, then you should also set `autocomplete` to `off` for each of the form's `input` elements that the document can auto-complete. For details, see the note regarding Google Chrome in the [Browser Compatibility chart](#compatChart).
          */
-        "autocomplete"?: LiteralUnion<"on" | "off"> | boolean;
+        "autocomplete"?: LiteralUnion<"on" | "off"> | true;
         
         /**
          * When the value of the `method` attribute is `post`, enctype is the [MIME type](https://en.wikipedia.org/wiki/Mime_type) of content that is used to submit the form to the server. Possible values are:
@@ -3087,7 +3248,7 @@ export interface IntrinsicElements {
          * 
          * This value can be overridden by a [`formenctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formenctype) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "enctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | boolean;
+        "enctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | true;
         
         /**
          * The [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) method that the browser uses to submit the form. Possible values are:
@@ -3098,7 +3259,7 @@ export interface IntrinsicElements {
          * 
          * This value can be overridden by a [`formmethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formmethod) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "method"?: LiteralUnion<"get" | "post" | "dialog"> | boolean;
+        "method"?: LiteralUnion<"get" | "post" | "dialog"> | true;
         
         /**
          * The name of the form. In HTML 4, its use is deprecated (`id` should be used instead). It must be unique among the forms in a document and not just an empty string in HTML 5.
@@ -3121,7 +3282,7 @@ export interface IntrinsicElements {
          * 
          * HTML5: This value can be overridden by a [`formtarget`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formtarget) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | boolean;
+        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
         
         /**
          * A comma-separated list of content types that the server accepts.
@@ -3133,7 +3294,8 @@ export interface IntrinsicElements {
     
     /**
      * The label element represents a caption in a user interface. The caption can be associated with a specific form control, known as the label element's labeled control, either using the for attribute, or by putting the form control inside the label element itself.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/label
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/label)
      */
     "label": HTMLAttributes & {
         /**
@@ -3151,14 +3313,15 @@ export interface IntrinsicElements {
     
     /**
      * The input element represents a typed data field, usually with a form control to allow the user to edit the data.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/input)
      */
     "input": HTMLAttributes & {
         "accept"?: AttributeValue;
         
         "alt"?: AttributeValue;
         
-        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | boolean;
+        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | true;
         
         "checked"?: AttributeValue;
         
@@ -3170,9 +3333,9 @@ export interface IntrinsicElements {
         
         "formaction"?: AttributeValue;
         
-        "formenctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | boolean;
+        "formenctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | true;
         
-        "formmethod"?: LiteralUnion<"get" | "post"> | boolean;
+        "formmethod"?: LiteralUnion<"get" | "post"> | true;
         
         "formnovalidate"?: AttributeValue;
         
@@ -3212,7 +3375,7 @@ export interface IntrinsicElements {
         
         "step"?: AttributeValue;
         
-        "type"?: LiteralUnion<"hidden" | "text" | "search" | "tel" | "url" | "email" | "password" | "datetime" | "date" | "month" | "week" | "time" | "datetime-local" | "number" | "range" | "color" | "checkbox" | "radio" | "file" | "submit" | "image" | "reset" | "button"> | boolean;
+        "type"?: LiteralUnion<"hidden" | "text" | "search" | "tel" | "url" | "email" | "password" | "datetime" | "date" | "month" | "week" | "time" | "datetime-local" | "number" | "range" | "color" | "checkbox" | "radio" | "file" | "submit" | "image" | "reset" | "button"> | true;
         
         "value"?: AttributeValue;
         
@@ -3221,7 +3384,8 @@ export interface IntrinsicElements {
     
     /**
      * The button element represents a button labeled by its contents.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/button
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/button)
      */
     "button": HTMLAttributes & {
         /**
@@ -3250,7 +3414,7 @@ export interface IntrinsicElements {
          * 
          * If this attribute is specified, it overrides the [`enctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-enctype) attribute of the button's form owner.
          */
-        "formenctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | boolean;
+        "formenctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | true;
         
         /**
          * If the button is a submit button, this attribute specifies the HTTP method that the browser uses to submit the form. Possible values are:
@@ -3260,7 +3424,7 @@ export interface IntrinsicElements {
          * 
          * If specified, this attribute overrides the [`method`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-method) attribute of the button's form owner.
          */
-        "formmethod"?: LiteralUnion<"get" | "post"> | boolean;
+        "formmethod"?: LiteralUnion<"get" | "post"> | true;
         
         /**
          * If the button is a submit button, this Boolean attribute specifies that the form is not to be validated when it is submitted. If this attribute is specified, it overrides the [`novalidate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-novalidate) attribute of the button's form owner.
@@ -3299,7 +3463,7 @@ export interface IntrinsicElements {
          * *   `reset`: The button resets all the controls to their initial values.
          * *   `button`: The button has no default behavior. It can have client-side scripts associated with the element's events, which are triggered when the events occur.
          */
-        "type"?: LiteralUnion<"button" | "submit" | "reset"> | boolean;
+        "type"?: LiteralUnion<"button" | "submit" | "reset"> | true;
         
         /**
          * The initial value of the button. It defines the value associated with the button which is submitted with the form data. This value is passed to the server in params when the form is submitted.
@@ -3314,13 +3478,14 @@ export interface IntrinsicElements {
     
     /**
      * The select element represents a control for selecting amongst a set of options.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/select
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/select)
      */
     "select": HTMLAttributes & {
         /**
          * A [`DOMString`](https://developer.mozilla.org/en-US/docs/Web/API/DOMString "DOMString is a UTF-16 String. As JavaScript already uses such strings, DOMString is mapped directly to a String.") providing a hint for a [user agent's](https://developer.mozilla.org/en-US/docs/Glossary/user_agent "user agent's: A user agent is a computer program representing a person, for example, a browser in a Web context.") autocomplete feature. See [The HTML autocomplete attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for a complete list of values and details on how to use autocomplete.
          */
-        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | boolean;
+        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | true;
         
         /**
          * This Boolean attribute indicates that the user cannot interact with the control. If this attribute is not specified, the control inherits its setting from the containing element, for example `fieldset`; if there is no containing element with the `disabled` attribute set, then the control is enabled.
@@ -3357,13 +3522,15 @@ export interface IntrinsicElements {
     
     /**
      * The datalist element represents a set of option elements that represent predefined options for other controls. In the rendering, the datalist element represents nothing and it, along with its children, should be hidden.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/datalist
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/datalist)
      */
     "datalist": HTMLAttributes;
     
     /**
      * The optgroup element represents a group of option elements with a common label.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/optgroup
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/optgroup)
      */
     "optgroup": HTMLAttributes & {
         /**
@@ -3379,7 +3546,8 @@ export interface IntrinsicElements {
     
     /**
      * The option element represents an option in a select element or as part of a list of suggestions in a datalist element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/option
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/option)
      */
     "option": HTMLAttributes & {
         /**
@@ -3405,7 +3573,8 @@ export interface IntrinsicElements {
     
     /**
      * The textarea element represents a multiline plain text edit control for the element's raw value. The contents of the control represent the control's default value.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/textarea
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/textarea)
      */
     "textarea": HTMLAttributes & {
         /**
@@ -3416,7 +3585,7 @@ export interface IntrinsicElements {
          * 
          * If the `autocomplete` attribute is not specified on a `<textarea>` element, then the browser uses the `autocomplete` attribute value of the `<textarea>` element's form owner. The form owner is either the [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form "The HTML <form> element represents a document section that contains interactive controls for submitting information to a web server.") element that this `<textarea>` element is a descendant of or the form element whose `id` is specified by the `form` attribute of the input element. For more information, see the [`autocomplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-autocomplete) attribute in [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form "The HTML <form> element represents a document section that contains interactive controls for submitting information to a web server.").
          */
-        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | boolean;
+        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | true;
         
         /**
          * The visible width of the text control, in average character widths. If it is specified, it must be a positive integer. If it is not specified, the default value is `20`.
@@ -3481,12 +3650,13 @@ export interface IntrinsicElements {
          * 
          * If this attribute is not specified, `soft` is its default value.
          */
-        "wrap"?: LiteralUnion<"soft" | "hard"> | boolean;
+        "wrap"?: LiteralUnion<"soft" | "hard"> | true;
     };
     
     /**
      * The output element represents the result of a calculation performed by the application, or the result of a user action.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/output
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/output)
      */
     "output": HTMLAttributes & {
         /**
@@ -3507,7 +3677,8 @@ export interface IntrinsicElements {
     
     /**
      * The progress element represents the completion progress of a task. The progress is either indeterminate, indicating that progress is being made but that it is not clear how much more work remains to be done before the task is complete (e.g. because the task is waiting for a remote host to respond), or the progress is a number in the range zero to a maximum, giving the fraction of work that has so far been completed.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/progress
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/progress)
      */
     "progress": HTMLAttributes & {
         /**
@@ -3523,7 +3694,8 @@ export interface IntrinsicElements {
     
     /**
      * The meter element represents a scalar measurement within a known range, or a fractional value; for example disk usage, the relevance of a query result, or the fraction of a voting population to have selected a particular candidate.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/meter
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/meter)
      */
     "meter": HTMLAttributes & {
         /**
@@ -3566,7 +3738,8 @@ export interface IntrinsicElements {
     
     /**
      * The fieldset element represents a set of form controls optionally grouped under a common name.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/fieldset
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/fieldset)
      */
     "fieldset": HTMLAttributes & {
         /**
@@ -3589,13 +3762,15 @@ export interface IntrinsicElements {
     
     /**
      * The legend element represents a caption for the rest of the contents of the legend element's parent fieldset element, if any.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/legend
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/legend)
      */
     "legend": HTMLAttributes;
     
     /**
      * The details element represents a disclosure widget from which the user can obtain additional information or controls.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/details
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/details)
      */
     "details": HTMLAttributes & {
         /**
@@ -3615,13 +3790,15 @@ export interface IntrinsicElements {
     
     /**
      * The summary element represents a summary, caption, or legend for the rest of the contents of the summary element's parent details element, if any.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/summary
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/summary)
      */
     "summary": HTMLAttributes;
     
     /**
      * The dialog element represents a part of an application that a user interacts with to perform a task, for example a dialog box, inspector, or window.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dialog)
      */
     "dialog": HTMLAttributes & {
         /**
@@ -3632,7 +3809,8 @@ export interface IntrinsicElements {
     
     /**
      * The script element allows authors to include dynamic script and data blocks in their documents. The element does not represent content for the user.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script)
      */
     "script": HTMLAttributes & {
         /**
@@ -3682,7 +3860,7 @@ export interface IntrinsicElements {
         /**
          * Normal `script` elements pass minimal information to the [`window.onerror`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers/onerror "The onerror property of the GlobalEventHandlers mixin is an EventHandler that processes error events.") for scripts which do not pass the standard [CORS](https://developer.mozilla.org/en-US/docs/Glossary/CORS "CORS: CORS (Cross-Origin Resource Sharing) is a system, consisting of transmitting HTTP headers, that determines whether browsers block frontend JavaScript code from accessing responses for cross-origin requests.") checks. To allow error logging for sites which use a separate domain for static media, use this attribute. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_settings_attributes) for a more descriptive explanation of its valid arguments.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | boolean;
+        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
         
         /**
          * This attribute contains inline metadata that a user agent can use to verify that a fetched resource has been delivered free of unexpected manipulation. See [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
@@ -3718,19 +3896,22 @@ export interface IntrinsicElements {
     
     /**
      * The noscript element represents nothing if scripting is enabled, and represents its children if scripting is disabled. It is used to present different markup to user agents that support scripting and those that don't support scripting, by affecting how the document is parsed.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/noscript
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/noscript)
      */
     "noscript": HTMLAttributes;
     
     /**
      * The template element is used to declare fragments of HTML that can be cloned and inserted in the document by script.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/template
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/template)
      */
     "template": HTMLAttributes;
     
     /**
      * The canvas element provides scripts with a resolution-dependent bitmap canvas, which can be used for rendering graphs, game graphics, art, or other visual images on the fly.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/canvas
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/canvas)
      */
     "canvas": HTMLAttributes & {
         /**
@@ -3751,7 +3932,8 @@ export interface IntrinsicElements {
     
     /**
      * The slot element is a placeholder inside a web component that you can fill with your own markup, which lets you create separate DOM trees and present them together.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/slot
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/slot)
      */
     "slot": HTMLAttributes & {
         /**
@@ -3763,7 +3945,8 @@ export interface IntrinsicElements {
     
     /**
      * The data element links a given piece of content with a machine-readable translation.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/data
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/data)
      */
     "data": HTMLAttributes & {
         /**
@@ -3774,25 +3957,29 @@ export interface IntrinsicElements {
     
     /**
      * The hgroup element represents a heading and related content. It groups a single h1–h6 element with one or more p.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/hgroup
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/hgroup)
      */
     "hgroup": HTMLAttributes;
     
     /**
      * The menu element represents an unordered list of interactive items.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/menu
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/menu)
      */
     "menu": HTMLAttributes;
     
     /**
      * The search element represents the parts of the document or application with form controls or other content related to performing a search or filtering operation.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/search
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/search)
      */
     "search": HTMLAttributes;
     
     /**
      * The fencedframe element represents a nested browsing context, embedding another HTML page into the current one.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/fencedframe
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/fencedframe)
      */
     "fencedframe": HTMLAttributes & {
         "allow"?: AttributeValue;
@@ -3804,7 +3991,8 @@ export interface IntrinsicElements {
     
     /**
      * The selectedcontent element can be used to display the content of the currently selected option element inside of a closed select element.
-     * @see MDN Reference: https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/selectedcontent
+     * 
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/selectedcontent)
      */
     "selectedcontent": HTMLAttributes;
 }
