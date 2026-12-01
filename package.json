@@ -1,0 +1,20 @@
+{
+  "name": "@miyauci/web-jsx",
+  "exports": {
+    ".": "./src/mod.ts",
+    "./jsx-runtime": "./src/jsx_runtime.ts"
+  },
+  "devDependencies": {
+    "@michijs/vscode-mathml": "^1.1.9",
+    "@michijs/vscode-svg": "^2.1.11",
+    "@types/bun": "^1.4.4",
+    "@types/jsdom": "^30.0.0",
+    "@vscode/web-custom-data": "^0.6.4",
+    "@whitebox/core": "npm:@jsr/whitebox__core@^0.4.2",
+    "jsdom": "^31.0.1",
+    "vscode-html-languageservice": "^5.6.2"
+  },
+  "dependencies": {
+    "@miyauci/tree-reconciler": "npm:@jsr/miyauci__tree-reconciler@^0.1.0"
+  }
+}
