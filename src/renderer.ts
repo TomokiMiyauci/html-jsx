@@ -6,10 +6,10 @@ import { Branch, Reconciler } from "@miyauci/tree-reconciler";
 const keyManager = {
   container: "@root",
   text: "@text",
-  element: (tag: string, key: string | null): string => {
+  element: (ns: string, tag: string, key: string | null): string => {
     const keyExpr = key === null ? "" : `#${key}`;
 
-    return `@element:${tag}` + keyExpr;
+    return `@element:${tag}:${ns}` + keyExpr;
   },
 };
 
@@ -36,7 +36,7 @@ export class Renderer {
   render(children: Children): void {
     const next = Branch.of(
       keyManager.container,
-      toBranches(children, this.#metas),
+      toBranches(children, this.#metas, null),
     );
     this.#metas.set(next, { type: "container" });
 
@@ -51,14 +51,28 @@ export class Renderer {
 function toBranches(
   children: Children,
   map: WeakMap<Branch, DomMeta>,
+  namespace: string | null,
 ): Branch[] {
   if (Array.isArray(children))
-    return children.flatMap((c) => toBranches(c, map));
+    return children.flatMap((c) => toBranches(c, map, namespace));
 
-  return [toBranch(children, map)];
+  return [toBranch(children, map, namespace)];
 }
 
-function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
+const enum Namespace {
+  Svg = "http://www.w3.org/2000/svg",
+  Math = "http://www.w3.org/1998/Math/MathML",
+  XHtml = "http://www.w3.org/1999/xhtml",
+}
+
+const SVG_HTML_POINTS = new Set(["foreignObject", "desc", "title"]);
+const MATH_HTML_POINTS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+
+function toBranch(
+  child: Child,
+  map: WeakMap<Branch, DomMeta>,
+  namespace: string | null,
+): Branch {
   if (typeof child === "string") {
     const branch = Branch.of(keyManager.text);
 
@@ -67,9 +81,23 @@ function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
     return branch;
   }
 
+  let currentNs = namespace ?? Namespace.XHtml;
+
+  if (currentNs === Namespace.XHtml) {
+    if (child.type === "svg") currentNs = Namespace.Svg;
+    else if (child.type === "math") currentNs = Namespace.Math;
+  }
+
+  // https://html.spec.whatwg.org/multipage/parsing.html#special
+  const childNs =
+    (currentNs === Namespace.Svg && SVG_HTML_POINTS.has(child.type)) ||
+    (currentNs === Namespace.Math && MATH_HTML_POINTS.has(child.type))
+      ? Namespace.XHtml
+      : currentNs;
+
   const branch = Branch.of(
-    keyManager.element(child.type, child.key),
-    toBranches(child.children, map),
+    keyManager.element(currentNs, child.type, child.key),
+    toBranches(child.children, map, childNs),
   );
 
   const attrs = normalizeAttrs(child.attrs);
@@ -80,6 +108,7 @@ function toBranch(child: Child, map: WeakMap<Branch, DomMeta>): Branch {
     attrs,
     ref: child.ref,
     properties: child.properties,
+    namespace: currentNs,
   });
 
   return branch;

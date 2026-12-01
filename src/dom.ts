@@ -6,6 +6,7 @@ export interface ElementMeta {
   attrs: Record<string, string>;
   ref: Element | null;
   properties: Record<string, unknown>;
+  namespace: string;
 }
 
 export interface TextMeta {
@@ -125,7 +126,9 @@ export class DOMHost implements Host {
         node = this.#document.createTextNode("");
         break;
       case "element": {
-        const element = meta.ref ?? this.#document.createElement(meta.tagName);
+        const element =
+          meta.ref ??
+          this.#document.createElementNS(meta.namespace, meta.tagName);
 
         for (const [key, value] of Object.entries(meta.attrs)) {
           element.setAttribute(key, value);
