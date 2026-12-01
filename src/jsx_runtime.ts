@@ -1,4 +1,6 @@
-import type { IntrinsicElements as HTMLIntrinsicElements } from "./html.d.ts";
+import type { IntrinsicElements as HTMLIntrinsicElements } from "./generated/html.d.ts";
+import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.d.ts";
+import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
 import type { Child, VNode } from "./node.ts";
 
@@ -30,6 +32,20 @@ export namespace JSX {
     > &
       HTMLIntrinsicElements[k] & {
         "$:ref"?: HTMLElementTagNameMap[k];
+      };
+  } & {
+    [k in keyof SVGElementTagNameMap]: DomProperties<SVGElementTagNameMap[k]> &
+      SVGIntrinsicElements[k] & {
+        "$:ref"?: SVGElementTagNameMap[k];
+      };
+  } & {
+    [k in keyof MathMLElementTagNameMap]: DomProperties<
+      MathMLElementTagNameMap[k]
+    > &
+      (k extends keyof MathMLIntrinsicElements
+        ? MathMLIntrinsicElements[k]
+        : {}) & {
+        "$:ref"?: MathMLElementTagNameMap[k];
       };
   };
 }
