@@ -1,0 +1,8 @@
+{
+  "exports": {
+    ".": "./src/mod.ts",
+    "./jsx-runtime": "./src/jsx_runtime.ts"
+  },
+  "name": "@miyauci/web-jsx",
+  "version": "0.1.0"
+}
