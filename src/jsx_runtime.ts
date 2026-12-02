@@ -41,7 +41,7 @@ export namespace JSX {
     IntrinsicMap<MathMLElementTagNameMap, MathMLIntrinsicElements>;
 }
 
-export interface Parent {
+interface Parent {
   children?: Children;
 }
 
