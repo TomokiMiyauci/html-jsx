@@ -1,10 +1,7 @@
 // Generated from vscode-custom-data.
 // Do not edit manually.
 
-export type AttributeValue = string | true;
-
-// Provides literal completions without restricting arbitrary strings.
-export type LiteralUnion<T extends string> = T | (string & Record<never, never>);
+export type AttributeValue<T extends string = string> = T | true | (string & Record<never, never>);
 
 export interface HTMLAttributes {
     /**

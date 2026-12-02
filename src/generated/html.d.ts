@@ -1,10 +1,7 @@
 // Generated from vscode-custom-data.
 // Do not edit manually.
 
-export type AttributeValue = string | true;
-
-// Provides literal completions without restricting arbitrary strings.
-export type LiteralUnion<T extends string> = T | (string & Record<never, never>);
+export type AttributeValue<T extends string = string> = T | true | (string & Record<never, never>);
 
 export interface HTMLAttributes {
     /**
@@ -31,7 +28,7 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/autocorrect)
      */
-    "autocorrect"?: LiteralUnion<"on" | "off"> | true;
+    "autocorrect"?: AttributeValue<"on" | "off">;
     
     /**
      * Indicates that an element should be focused on page load, or when the [`<dialog>`](https://developer.mozilla.org/docs/Web/HTML/Element/dialog) that it is part of is displayed.
@@ -71,7 +68,7 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/dir)
      */
-    "dir"?: LiteralUnion<"ltr" | "rtl" | "auto"> | true;
+    "dir"?: AttributeValue<"ltr" | "rtl" | "auto">;
     
     /**
      * An enumerated attribute indicating whether the element can be dragged, using the [Drag and Drop API](https://developer.mozilla.org/docs/DragDrop/Drag_and_Drop). It can have the following values:
@@ -81,7 +78,7 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/draggable)
      */
-    "draggable"?: LiteralUnion<"true" | "false"> | true;
+    "draggable"?: AttributeValue<"true" | "false">;
     
     /**
      * An enumerated attribute indicating what types of content can be dropped on an element, using the [Drag and Drop API](https://developer.mozilla.org/docs/DragDrop/Drag_and_Drop). It can have the following values:
@@ -97,7 +94,7 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/enterkeyhint)
      */
-    "enterkeyhint"?: LiteralUnion<"enter" | "done" | "go" | "next" | "previous" | "search" | "send"> | true;
+    "enterkeyhint"?: AttributeValue<"enter" | "done" | "go" | "next" | "previous" | "search" | "send">;
     
     /**
      * Used to transitively export shadow parts from a nested shadow tree into a containing light tree.
@@ -192,9 +189,9 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover)
      */
-    "popover"?: LiteralUnion<"auto" | "hint" | "manual"> | true;
+    "popover"?: AttributeValue<"auto" | "hint" | "manual">;
     
-    "role"?: LiteralUnion<"alert" | "alertdialog" | "button" | "checkbox" | "dialog" | "gridcell" | "link" | "log" | "marquee" | "menuitem" | "menuitemcheckbox" | "menuitemradio" | "option" | "progressbar" | "radio" | "scrollbar" | "searchbox" | "slider" | "spinbutton" | "status" | "switch" | "tab" | "tabpanel" | "textbox" | "timer" | "tooltip" | "treeitem" | "combobox" | "grid" | "listbox" | "menu" | "menubar" | "radiogroup" | "tablist" | "tree" | "treegrid" | "application" | "article" | "cell" | "columnheader" | "definition" | "directory" | "document" | "feed" | "figure" | "group" | "heading" | "img" | "list" | "listitem" | "math" | "none" | "note" | "presentation" | "region" | "row" | "rowgroup" | "rowheader" | "separator" | "table" | "term" | "text" | "toolbar" | "banner" | "complementary" | "contentinfo" | "form" | "main" | "navigation" | "region" | "search" | "doc-abstract" | "doc-acknowledgments" | "doc-afterword" | "doc-appendix" | "doc-backlink" | "doc-biblioentry" | "doc-bibliography" | "doc-biblioref" | "doc-chapter" | "doc-colophon" | "doc-conclusion" | "doc-cover" | "doc-credit" | "doc-credits" | "doc-dedication" | "doc-endnote" | "doc-endnotes" | "doc-epigraph" | "doc-epilogue" | "doc-errata" | "doc-example" | "doc-footnote" | "doc-foreword" | "doc-glossary" | "doc-glossref" | "doc-index" | "doc-introduction" | "doc-noteref" | "doc-notice" | "doc-pagebreak" | "doc-pagelist" | "doc-part" | "doc-preface" | "doc-prologue" | "doc-pullquote" | "doc-qna" | "doc-subtitle" | "doc-tip" | "doc-toc"> | true;
+    "role"?: AttributeValue<"alert" | "alertdialog" | "button" | "checkbox" | "dialog" | "gridcell" | "link" | "log" | "marquee" | "menuitem" | "menuitemcheckbox" | "menuitemradio" | "option" | "progressbar" | "radio" | "scrollbar" | "searchbox" | "slider" | "spinbutton" | "status" | "switch" | "tab" | "tabpanel" | "textbox" | "timer" | "tooltip" | "treeitem" | "combobox" | "grid" | "listbox" | "menu" | "menubar" | "radiogroup" | "tablist" | "tree" | "treegrid" | "application" | "article" | "cell" | "columnheader" | "definition" | "directory" | "document" | "feed" | "figure" | "group" | "heading" | "img" | "list" | "listitem" | "math" | "none" | "note" | "presentation" | "region" | "row" | "rowgroup" | "rowheader" | "separator" | "table" | "term" | "text" | "toolbar" | "banner" | "complementary" | "contentinfo" | "form" | "main" | "navigation" | "region" | "search" | "doc-abstract" | "doc-acknowledgments" | "doc-afterword" | "doc-appendix" | "doc-backlink" | "doc-biblioentry" | "doc-bibliography" | "doc-biblioref" | "doc-chapter" | "doc-colophon" | "doc-conclusion" | "doc-cover" | "doc-credit" | "doc-credits" | "doc-dedication" | "doc-endnote" | "doc-endnotes" | "doc-epigraph" | "doc-epilogue" | "doc-errata" | "doc-example" | "doc-footnote" | "doc-foreword" | "doc-glossary" | "doc-glossref" | "doc-index" | "doc-introduction" | "doc-noteref" | "doc-notice" | "doc-pagebreak" | "doc-pagelist" | "doc-part" | "doc-preface" | "doc-prologue" | "doc-pullquote" | "doc-qna" | "doc-subtitle" | "doc-tip" | "doc-toc">;
     
     /**
      * Assigns a slot in a [shadow DOM](https://developer.mozilla.org/docs/Web/Web_Components/Shadow_DOM) shadow tree to an element: An element with a `slot` attribute is assigned to the slot created by the [`<slot>`](https://developer.mozilla.org/docs/Web/HTML/Element/slot "The HTML <slot> element—part of the Web Components technology suite—is a placeholder inside a web component that you can fill with your own markup, which lets you create separate DOM trees and present them together.") element whose `[name](https://developer.mozilla.org/docs/Web/HTML/Element/slot#attr-name)` attribute's value matches that `slot` attribute's value.
@@ -211,7 +208,7 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/spellcheck)
      */
-    "spellcheck"?: LiteralUnion<"true" | "false"> | true;
+    "spellcheck"?: AttributeValue<"true" | "false">;
     
     /**
      * Contains [CSS](https://developer.mozilla.org/docs/Web/CSS) styling declarations to be applied to the element. Note that it is recommended for styles to be defined in a separate file or files. This attribute and the [`<style>`](https://developer.mozilla.org/docs/Web/HTML/Element/style "The HTML <style> element contains style information for a document, or part of a document.") element have mainly the purpose of allowing for quick styling, for example for testing purposes.
@@ -246,14 +243,14 @@ export interface HTMLAttributes {
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/translate)
      */
-    "translate"?: LiteralUnion<"yes" | "no"> | true;
+    "translate"?: AttributeValue<"yes" | "no">;
     
     /**
      * When specified on an element that the element's content is editable (for example, it is an `<input>` or `<textarea>` element, or an element with the `contenteditable` attribute set), it controls the on-screen virtual keyboard behavior on devices such as tablets, mobile phones, or other devices where a hardware keyboard may not be available.
      * 
      * [MDN Reference](https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/virtualkeyboardpolicy)
      */
-    "virtualkeyboardpolicy"?: LiteralUnion<"true" | "false"> | true;
+    "virtualkeyboardpolicy"?: AttributeValue<"true" | "false">;
     
     /**
      * The loading of a resource has been aborted.
@@ -598,28 +595,28 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-atomic)
      */
-    "aria-atomic"?: LiteralUnion<"true" | "false"> | true;
+    "aria-atomic"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be presented if they are made.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-autocomplete)
      */
-    "aria-autocomplete"?: LiteralUnion<"inline" | "list" | "both" | "none"> | true;
+    "aria-autocomplete"?: AttributeValue<"inline" | "list" | "both" | "none">;
     
     /**
      * Indicates an element is being modified and that assistive technologies _MAY_ want to wait until the modifications are complete before exposing them to the user.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-busy)
      */
-    "aria-busy"?: LiteralUnion<"true" | "false"> | true;
+    "aria-busy"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates the current "checked" [state](https://www.w3.org/TR/wai-aria-1.1/#dfn-state) of checkboxes, radio buttons, and other [widgets](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget). See related [`aria-pressed`](https://www.w3.org/TR/wai-aria-1.1/#aria-pressed) and [`aria-selected`](https://www.w3.org/TR/wai-aria-1.1/#aria-selected).
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-checked)
      */
-    "aria-checked"?: LiteralUnion<"true" | "false" | "mixed" | "undefined"> | true;
+    "aria-checked"?: AttributeValue<"true" | "false" | "mixed" | "undefined">;
     
     /**
      * Defines the total number of columns in a [`table`](https://www.w3.org/TR/wai-aria-1.1/#table), [`grid`](https://www.w3.org/TR/wai-aria-1.1/#grid), or [`treegrid`](https://www.w3.org/TR/wai-aria-1.1/#treegrid). See related [`aria-colindex`](https://www.w3.org/TR/wai-aria-1.1/#aria-colindex).
@@ -654,7 +651,7 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-current)
      */
-    "aria-current"?: LiteralUnion<"page" | "step" | "location" | "date" | "time" | "true" | "false"> | true;
+    "aria-current"?: AttributeValue<"page" | "step" | "location" | "date" | "time" | "true" | "false">;
     
     /**
      * Identifies the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) that describes the [object](https://www.w3.org/TR/wai-aria-1.1/#dfn-object). See related [`aria-labelledby`](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby).
@@ -668,14 +665,14 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled)
      */
-    "aria-disabled"?: LiteralUnion<"true" | "false"> | true;
+    "aria-disabled"?: AttributeValue<"true" | "false">;
     
     /**
      * \[Deprecated in ARIA 1.1\] Indicates what functions can be performed when a dragged object is released on the drop target.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-dropeffect)
      */
-    "aria-dropeffect"?: LiteralUnion<"copy" | "move" | "link" | "execute" | "popup" | "none"> | true;
+    "aria-dropeffect"?: AttributeValue<"copy" | "move" | "link" | "execute" | "popup" | "none">;
     
     /**
      * Identifies the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) that provides an error message for the [object](https://www.w3.org/TR/wai-aria-1.1/#dfn-object). See related [`aria-invalid`](https://www.w3.org/TR/wai-aria-1.1/#aria-invalid) and [`aria-describedby`](https://www.w3.org/TR/wai-aria-1.1/#aria-describedby).
@@ -689,7 +686,7 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-expanded)
      */
-    "aria-expanded"?: LiteralUnion<"true" | "false" | "undefined"> | true;
+    "aria-expanded"?: AttributeValue<"true" | "false" | "undefined">;
     
     /**
      * Identifies the next [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) in an alternate reading order of content which, at the user's discretion, allows assistive technology to override the general default of reading in document source order.
@@ -703,28 +700,28 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-grabbed)
      */
-    "aria-grabbed"?: LiteralUnion<"true" | "false" | "undefined"> | true;
+    "aria-grabbed"?: AttributeValue<"true" | "false" | "undefined">;
     
     /**
      * Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element).
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-haspopup)
      */
-    "aria-haspopup"?: LiteralUnion<"false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog"> | true;
+    "aria-haspopup"?: AttributeValue<"false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog">;
     
     /**
      * Indicates whether the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is exposed to an accessibility API. See related [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled).
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-hidden)
      */
-    "aria-hidden"?: LiteralUnion<"true" | "false"> | true;
+    "aria-hidden"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates the entered value does not conform to the format expected by the application. See related [`aria-errormessage`](https://www.w3.org/TR/wai-aria-1.1/#aria-errormessage).
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-invalid)
      */
-    "aria-invalid"?: LiteralUnion<"grammar" | "false" | "spelling" | "true"> | true;
+    "aria-invalid"?: AttributeValue<"grammar" | "false" | "spelling" | "true">;
     
     /**
      * Defines a string value that labels the current element. See related [`aria-labelledby`](https://www.w3.org/TR/wai-aria-1.1/#aria-labelledby).
@@ -752,35 +749,35 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-live)
      */
-    "aria-live"?: LiteralUnion<"off" | "polite" | "assertive"> | true;
+    "aria-live"?: AttributeValue<"off" | "polite" | "assertive">;
     
     /**
      * Indicates whether an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is modal when displayed.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-modal)
      */
-    "aria-modal"?: LiteralUnion<"true" | "false"> | true;
+    "aria-modal"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates whether a text box accepts multiple lines of input or only a single line.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-multiline)
      */
-    "aria-multiline"?: LiteralUnion<"true" | "false"> | true;
+    "aria-multiline"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates that the user may select more than one item from the current selectable descendants.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-multiselectable)
      */
-    "aria-multiselectable"?: LiteralUnion<"true" | "false"> | true;
+    "aria-multiselectable"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-orientation)
      */
-    "aria-orientation"?: LiteralUnion<"vertical" | "horizontal" | "undefined"> | true;
+    "aria-orientation"?: AttributeValue<"vertical" | "horizontal" | "undefined">;
     
     /**
      * Identifies an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) (or elements) in order to define a visual, functional, or contextual parent/child [relationship](https://www.w3.org/TR/wai-aria-1.1/#dfn-relationship) between DOM elements where the DOM hierarchy cannot be used to represent the relationship. See related [`aria-controls`](https://www.w3.org/TR/wai-aria-1.1/#aria-controls).
@@ -808,28 +805,28 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-pressed)
      */
-    "aria-pressed"?: LiteralUnion<"true" | "false" | "mixed" | "undefined"> | true;
+    "aria-pressed"?: AttributeValue<"true" | "false" | "mixed" | "undefined">;
     
     /**
      * Indicates that the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is not editable, but is otherwise [operable](https://www.w3.org/TR/wai-aria-1.1/#dfn-operable). See related [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled).
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-readonly)
      */
-    "aria-readonly"?: LiteralUnion<"true" | "false"> | true;
+    "aria-readonly"?: AttributeValue<"true" | "false">;
     
     /**
      * Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified. See related [`aria-atomic`](https://www.w3.org/TR/wai-aria-1.1/#aria-atomic).
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-relevant)
      */
-    "aria-relevant"?: LiteralUnion<"additions" | "removals" | "text" | "all" | "additions text"> | true;
+    "aria-relevant"?: AttributeValue<"additions" | "removals" | "text" | "all" | "additions text">;
     
     /**
      * Indicates that user input is required on the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) before a form may be submitted.
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-required)
      */
-    "aria-required"?: LiteralUnion<"true" | "false"> | true;
+    "aria-required"?: AttributeValue<"true" | "false">;
     
     /**
      * Defines a human-readable, author-localized description for the [role](https://www.w3.org/TR/wai-aria-1.1/#dfn-role) of an [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element).
@@ -864,7 +861,7 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
      */
-    "aria-selected"?: LiteralUnion<"true" | "false" | "undefined"> | true;
+    "aria-selected"?: AttributeValue<"true" | "false" | "undefined">;
     
     /**
      * Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM. See related [`aria-posinset`](https://www.w3.org/TR/wai-aria-1.1/#aria-posinset).
@@ -878,7 +875,7 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-sort)
      */
-    "aria-sort"?: LiteralUnion<"ascending" | "descending" | "none" | "other"> | true;
+    "aria-sort"?: AttributeValue<"ascending" | "descending" | "none" | "other">;
     
     /**
      * Defines the maximum allowed value for a range [widget](https://www.w3.org/TR/wai-aria-1.1/#dfn-widget).
@@ -982,7 +979,7 @@ export interface IntrinsicElements {
          * 
          * If this attribute is specified, this element must come before any other elements with attributes whose values are URLs.
          */
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
+        "target"?: AttributeValue<"_self" | "_blank" | "_parent" | "_top">;
     };
     
     /**
@@ -1009,7 +1006,7 @@ export interface IntrinsicElements {
          * 
          * If the attribute is not present, the resource is fetched without a [CORS](https://developer.mozilla.org/en-US/docs/Glossary/CORS "CORS: CORS (Cross-Origin Resource Sharing) is a system, consisting of transmitting HTTP headers, that determines whether browsers block frontend JavaScript code from accessing responses for cross-origin requests.") request (i.e. without sending the `Origin` HTTP header), preventing its non-tainted usage. If invalid, it is handled as if the enumerated keyword **anonymous** was used. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_settings_attributes) for additional information.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * This attribute names a relationship of the linked document to the current document. The attribute must be a space-separated list of the [link types values](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types).
@@ -1701,7 +1698,7 @@ export interface IntrinsicElements {
          * 
          * Unless the value of the list number matters (e.g. in legal or technical documents where items are to be referenced by their number/letter), the CSS [`list-style-type`](https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-type "The list-style-type CSS property sets the marker (such as a disc, character, or custom counter style) of a list item element.") property should be used instead.
          */
-        "type"?: LiteralUnion<"1" | "a" | "A" | "i" | "I"> | true;
+        "type"?: AttributeValue<"1" | "a" | "A" | "i" | "I">;
         
         /**
          * This Boolean attribute hints that the list should be rendered in a compact style. The interpretation of this attribute depends on the user agent and it doesn't work in all browsers.
@@ -1836,7 +1833,7 @@ export interface IntrinsicElements {
          * 
          * **Note:** Linking to another page using `target="_blank"` will run the new page on the same process as your page. If the new page is executing expensive JS, your page's performance may suffer. To avoid this use `rel="noopener"`.
          */
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
+        "target"?: AttributeValue<"_self" | "_blank" | "_parent" | "_top">;
         
         /**
          * This attribute instructs browsers to download a URL instead of navigating to it, so the user will be prompted to save it as a local file. If the attribute has a value, it is used as the pre-filled file name in the Save prompt (the user can still change the file name if they want). There are no restrictions on allowed values, though `/` and `\` are converted to underscores. Most file systems limit some punctuation in file names, and browsers will adjust the suggested name accordingly.
@@ -2183,7 +2180,7 @@ export interface IntrinsicElements {
          * 
          * If the attribute is not present, the resource is fetched without a CORS request (i.e., without sending the `Origin` HTTP header), preventing its non-tainted usage in [`<canvas>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas "Use the HTML <canvas> element with either the canvas scripting API or the WebGL API to draw graphics and animations.") elements. If invalid, it is handled as if the `anonymous` value was used. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/HTML/CORS_settings_attributes) for additional information.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * The partial URL (starting with '#') of an [image map](https://developer.mozilla.org/en-US/docs/HTML/Element/map) associated with the element.
@@ -2223,17 +2220,17 @@ export interface IntrinsicElements {
          * 
          * Default mode, which indicates no preference for the decoding mode. The browser decides what is best for the user.
          */
-        "decoding"?: LiteralUnion<"sync" | "async" | "auto"> | true;
+        "decoding"?: AttributeValue<"sync" | "async" | "auto">;
         
         /**
          * Indicates how the browser should load the image.
          */
-        "loading"?: LiteralUnion<"eager" | "lazy"> | true;
+        "loading"?: AttributeValue<"eager" | "lazy">;
         
         /**
          * Provides a hint of the relative priority to use when fetching the image.
          */
-        "fetchpriority"?: LiteralUnion<"high" | "low" | "auto"> | true;
+        "fetchpriority"?: AttributeValue<"high" | "low" | "auto">;
         
         /**
          * A string indicating which referrer to use when fetching the resource:
@@ -2244,7 +2241,7 @@ export interface IntrinsicElements {
          * *   `origin-when-cross-origin:` Navigating to other origins will limit the included referral data to the scheme, the host and the port, while navigating from the same origin will include the referrer's full path.
          * *   `unsafe-url:` The `Referer` header will include the origin and the path, but not the fragment, password, or username. This case is unsafe because it can leak origins and paths from TLS-protected resources to insecure origins.
          */
-        "referrerpolicy"?: LiteralUnion<"no-referrer" | "no-referrer-when-downgrade" | "origin" | "origin-when-cross-origin" | "same-origin" | "strict-origin" | "strict-origin-when-cross-origin" | "unsafe-url"> | true;
+        "referrerpolicy"?: AttributeValue<"no-referrer" | "no-referrer-when-downgrade" | "origin" | "origin-when-cross-origin" | "same-origin" | "strict-origin" | "strict-origin-when-cross-origin" | "unsafe-url">;
         
         /**
          * A list of one or more strings separated by commas indicating a set of source sizes. Each source size consists of:
@@ -2314,7 +2311,7 @@ export interface IntrinsicElements {
          * *   Sandboxing is useless if the attacker can display content outside a sandboxed `iframe` — such as if the viewer opens the frame in a new tab. Such content should be also served from a _separate origin_ to limit potential damage.
          * *   The `sandbox` attribute is unsupported in Internet Explorer 9 and earlier.
          */
-        "sandbox"?: LiteralUnion<"allow-forms" | "allow-modals" | "allow-pointer-lock" | "allow-popups" | "allow-popups-to-escape-sandbox" | "allow-same-origin" | "allow-scripts" | "allow-top-navigation"> | true;
+        "sandbox"?: AttributeValue<"allow-forms" | "allow-modals" | "allow-pointer-lock" | "allow-popups" | "allow-popups-to-escape-sandbox" | "allow-same-origin" | "allow-scripts" | "allow-top-navigation">;
         
         "seamless"?: AttributeValue;
         
@@ -2529,11 +2526,11 @@ export interface IntrinsicElements {
     "video": HTMLAttributes & {
         "src"?: AttributeValue;
         
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         "poster"?: AttributeValue;
         
-        "preload"?: LiteralUnion<"none" | "metadata" | "auto"> | true;
+        "preload"?: AttributeValue<"none" | "metadata" | "auto">;
         
         /**
          * A Boolean attribute; if specified, the video automatically begins to play back as soon as it can do so without stopping to finish loading the data.
@@ -2582,7 +2579,7 @@ export interface IntrinsicElements {
          * 
          * When not present, the resource is fetched without a CORS request (i.e. without sending the `Origin:` HTTP header), preventing its non-tainted used in [`<canvas>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas "Use the HTML <canvas> element with either the canvas scripting API or the WebGL API to draw graphics and animations.") elements. If invalid, it is handled as if the enumerated keyword **anonymous** was used. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/HTML/CORS_settings_attributes) for additional information.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * This enumerated attribute is intended to provide a hint to the browser about what the author thinks will lead to the best user experience. It may have one of the following values:
@@ -2599,7 +2596,7 @@ export interface IntrinsicElements {
          * *   The `autoplay` attribute has precedence over `preload`. If `autoplay` is specified, the browser would obviously need to start downloading the audio for playback.
          * *   The browser is not forced by the specification to follow the value of this attribute; it is a mere hint.
          */
-        "preload"?: LiteralUnion<"none" | "metadata" | "auto"> | true;
+        "preload"?: AttributeValue<"none" | "metadata" | "auto">;
         
         /**
          * A Boolean attribute: if specified, the audio will automatically begin playback as soon as it can do so, without waiting for the entire audio file to finish downloading.
@@ -2696,7 +2693,7 @@ export interface IntrinsicElements {
          * *   `metadata`
          *     *   Tracks used by scripts. Not visible to the user.
          */
-        "kind"?: LiteralUnion<"subtitles" | "captions" | "descriptions" | "chapters" | "metadata"> | true;
+        "kind"?: AttributeValue<"subtitles" | "captions" | "descriptions" | "chapters" | "metadata">;
         
         /**
          * A user-readable title of the text track which is used by the browser when listing available text tracks.
@@ -2736,11 +2733,11 @@ export interface IntrinsicElements {
         
         "coords"?: AttributeValue;
         
-        "shape"?: LiteralUnion<"circle" | "default" | "poly" | "rect"> | true;
+        "shape"?: AttributeValue<"circle" | "default" | "poly" | "rect">;
         
         "href"?: AttributeValue;
         
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
+        "target"?: AttributeValue<"_self" | "_blank" | "_parent" | "_top">;
         
         "download"?: AttributeValue;
         
@@ -3105,7 +3102,7 @@ export interface IntrinsicElements {
         
         "headers"?: AttributeValue;
         
-        "scope"?: LiteralUnion<"row" | "col" | "rowgroup" | "colgroup"> | true;
+        "scope"?: AttributeValue<"row" | "col" | "rowgroup" | "colgroup">;
         
         "sorted"?: AttributeValue;
         
@@ -3237,7 +3234,7 @@ export interface IntrinsicElements {
          * For most modern browsers (including Firefox 38+, Google Chrome 34+, IE 11+) setting the autocomplete attribute will not prevent a browser's password manager from asking the user if they want to store login fields (username and password), if the user permits the storage the browser will autofill the login the next time the user visits the page. See [The autocomplete attribute and login fields](https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning_off_form_autocompletion#The_autocomplete_attribute_and_login_fields).
          * **Note:** If you set `autocomplete` to `off` in a form because the document provides its own auto-completion, then you should also set `autocomplete` to `off` for each of the form's `input` elements that the document can auto-complete. For details, see the note regarding Google Chrome in the [Browser Compatibility chart](#compatChart).
          */
-        "autocomplete"?: LiteralUnion<"on" | "off"> | true;
+        "autocomplete"?: AttributeValue<"on" | "off">;
         
         /**
          * When the value of the `method` attribute is `post`, enctype is the [MIME type](https://en.wikipedia.org/wiki/Mime_type) of content that is used to submit the form to the server. Possible values are:
@@ -3248,7 +3245,7 @@ export interface IntrinsicElements {
          * 
          * This value can be overridden by a [`formenctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formenctype) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "enctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | true;
+        "enctype"?: AttributeValue<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain">;
         
         /**
          * The [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) method that the browser uses to submit the form. Possible values are:
@@ -3259,7 +3256,7 @@ export interface IntrinsicElements {
          * 
          * This value can be overridden by a [`formmethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formmethod) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "method"?: LiteralUnion<"get" | "post" | "dialog"> | true;
+        "method"?: AttributeValue<"get" | "post" | "dialog">;
         
         /**
          * The name of the form. In HTML 4, its use is deprecated (`id` should be used instead). It must be unique among the forms in a document and not just an empty string in HTML 5.
@@ -3282,7 +3279,7 @@ export interface IntrinsicElements {
          * 
          * HTML5: This value can be overridden by a [`formtarget`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formtarget) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "target"?: LiteralUnion<"_self" | "_blank" | "_parent" | "_top"> | true;
+        "target"?: AttributeValue<"_self" | "_blank" | "_parent" | "_top">;
         
         /**
          * A comma-separated list of content types that the server accepts.
@@ -3321,7 +3318,7 @@ export interface IntrinsicElements {
         
         "alt"?: AttributeValue;
         
-        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | true;
+        "autocomplete"?: AttributeValue<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work">;
         
         "checked"?: AttributeValue;
         
@@ -3333,9 +3330,9 @@ export interface IntrinsicElements {
         
         "formaction"?: AttributeValue;
         
-        "formenctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | true;
+        "formenctype"?: AttributeValue<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain">;
         
-        "formmethod"?: LiteralUnion<"get" | "post"> | true;
+        "formmethod"?: AttributeValue<"get" | "post">;
         
         "formnovalidate"?: AttributeValue;
         
@@ -3375,7 +3372,7 @@ export interface IntrinsicElements {
         
         "step"?: AttributeValue;
         
-        "type"?: LiteralUnion<"hidden" | "text" | "search" | "tel" | "url" | "email" | "password" | "datetime" | "date" | "month" | "week" | "time" | "datetime-local" | "number" | "range" | "color" | "checkbox" | "radio" | "file" | "submit" | "image" | "reset" | "button"> | true;
+        "type"?: AttributeValue<"hidden" | "text" | "search" | "tel" | "url" | "email" | "password" | "datetime" | "date" | "month" | "week" | "time" | "datetime-local" | "number" | "range" | "color" | "checkbox" | "radio" | "file" | "submit" | "image" | "reset" | "button">;
         
         "value"?: AttributeValue;
         
@@ -3414,7 +3411,7 @@ export interface IntrinsicElements {
          * 
          * If this attribute is specified, it overrides the [`enctype`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-enctype) attribute of the button's form owner.
          */
-        "formenctype"?: LiteralUnion<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain"> | true;
+        "formenctype"?: AttributeValue<"application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain">;
         
         /**
          * If the button is a submit button, this attribute specifies the HTTP method that the browser uses to submit the form. Possible values are:
@@ -3424,7 +3421,7 @@ export interface IntrinsicElements {
          * 
          * If specified, this attribute overrides the [`method`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-method) attribute of the button's form owner.
          */
-        "formmethod"?: LiteralUnion<"get" | "post"> | true;
+        "formmethod"?: AttributeValue<"get" | "post">;
         
         /**
          * If the button is a submit button, this Boolean attribute specifies that the form is not to be validated when it is submitted. If this attribute is specified, it overrides the [`novalidate`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-novalidate) attribute of the button's form owner.
@@ -3463,7 +3460,7 @@ export interface IntrinsicElements {
          * *   `reset`: The button resets all the controls to their initial values.
          * *   `button`: The button has no default behavior. It can have client-side scripts associated with the element's events, which are triggered when the events occur.
          */
-        "type"?: LiteralUnion<"button" | "submit" | "reset"> | true;
+        "type"?: AttributeValue<"button" | "submit" | "reset">;
         
         /**
          * The initial value of the button. It defines the value associated with the button which is submitted with the form data. This value is passed to the server in params when the form is submitted.
@@ -3485,7 +3482,7 @@ export interface IntrinsicElements {
         /**
          * A [`DOMString`](https://developer.mozilla.org/en-US/docs/Web/API/DOMString "DOMString is a UTF-16 String. As JavaScript already uses such strings, DOMString is mapped directly to a String.") providing a hint for a [user agent's](https://developer.mozilla.org/en-US/docs/Glossary/user_agent "user agent's: A user agent is a computer program representing a person, for example, a browser in a Web context.") autocomplete feature. See [The HTML autocomplete attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for a complete list of values and details on how to use autocomplete.
          */
-        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | true;
+        "autocomplete"?: AttributeValue<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work">;
         
         /**
          * This Boolean attribute indicates that the user cannot interact with the control. If this attribute is not specified, the control inherits its setting from the containing element, for example `fieldset`; if there is no containing element with the `disabled` attribute set, then the control is enabled.
@@ -3585,7 +3582,7 @@ export interface IntrinsicElements {
          * 
          * If the `autocomplete` attribute is not specified on a `<textarea>` element, then the browser uses the `autocomplete` attribute value of the `<textarea>` element's form owner. The form owner is either the [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form "The HTML <form> element represents a document section that contains interactive controls for submitting information to a web server.") element that this `<textarea>` element is a descendant of or the form element whose `id` is specified by the `form` attribute of the input element. For more information, see the [`autocomplete`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-autocomplete) attribute in [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form "The HTML <form> element represents a document section that contains interactive controls for submitting information to a web server.").
          */
-        "autocomplete"?: LiteralUnion<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work"> | true;
+        "autocomplete"?: AttributeValue<"additional-name" | "address-level1" | "address-level2" | "address-level3" | "address-level4" | "address-line1" | "address-line2" | "address-line3" | "bday" | "bday-year" | "bday-day" | "bday-month" | "billing" | "cc-additional-name" | "cc-csc" | "cc-exp" | "cc-exp-month" | "cc-exp-year" | "cc-family-name" | "cc-given-name" | "cc-name" | "cc-number" | "cc-type" | "country" | "country-name" | "current-password" | "email" | "family-name" | "fax" | "given-name" | "home" | "honorific-prefix" | "honorific-suffix" | "impp" | "language" | "mobile" | "name" | "new-password" | "nickname" | "off" | "on" | "organization" | "organization-title" | "pager" | "photo" | "postal-code" | "sex" | "shipping" | "street-address" | "tel-area-code" | "tel" | "tel-country-code" | "tel-extension" | "tel-local" | "tel-local-prefix" | "tel-local-suffix" | "tel-national" | "transaction-amount" | "transaction-currency" | "url" | "username" | "work">;
         
         /**
          * The visible width of the text control, in average character widths. If it is specified, it must be a positive integer. If it is not specified, the default value is `20`.
@@ -3650,7 +3647,7 @@ export interface IntrinsicElements {
          * 
          * If this attribute is not specified, `soft` is its default value.
          */
-        "wrap"?: LiteralUnion<"soft" | "hard"> | true;
+        "wrap"?: AttributeValue<"soft" | "hard">;
     };
     
     /**
@@ -3860,7 +3857,7 @@ export interface IntrinsicElements {
         /**
          * Normal `script` elements pass minimal information to the [`window.onerror`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers/onerror "The onerror property of the GlobalEventHandlers mixin is an EventHandler that processes error events.") for scripts which do not pass the standard [CORS](https://developer.mozilla.org/en-US/docs/Glossary/CORS "CORS: CORS (Cross-Origin Resource Sharing) is a system, consisting of transmitting HTTP headers, that determines whether browsers block frontend JavaScript code from accessing responses for cross-origin requests.") checks. To allow error logging for sites which use a separate domain for static media, use this attribute. See [CORS settings attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/CORS_settings_attributes) for a more descriptive explanation of its valid arguments.
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * This attribute contains inline metadata that a user agent can use to verify that a fetched resource has been delivered free of unexpected manipulation. See [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).

@@ -1,10 +1,7 @@
 // Generated from vscode-custom-data.
 // Do not edit manually.
 
-export type AttributeValue = string | true;
-
-// Provides literal completions without restricting arbitrary strings.
-export type LiteralUnion<T extends string> = T | (string & Record<never, never>);
+export type AttributeValue<T extends string = string> = T | true | (string & Record<never, never>);
 
 export interface HTMLAttributes {
     /**
@@ -846,7 +843,7 @@ export interface IntrinsicElements {
          * 
          * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/referrerpolicy)
          */
-        "referrerpolicy"?: LiteralUnion<"no-referrer" | "no-referrer-when-downgrade" | "origin" | "origin-when-cross-origin" | "same-origin" | "strict-origin" | "strict-origin-when-cross-origin" | "unsafe-url"> | true;
+        "referrerpolicy"?: AttributeValue<"no-referrer" | "no-referrer-when-downgrade" | "origin" | "origin-when-cross-origin" | "same-origin" | "strict-origin" | "strict-origin-when-cross-origin" | "unsafe-url">;
         
         /**
          * The relationship of the target object to the link object.
@@ -8779,7 +8776,7 @@ export interface IntrinsicElements {
          * 
          * [MDN Reference](https://developer.mozilla.org/docs/Web/SVG/Reference/Attribute/crossorigin)
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * The cursor attribute specifies the mouse cursor displayed when the mouse pointer is over an element.
@@ -13644,7 +13641,7 @@ export interface IntrinsicElements {
          * 
          * [MDN Reference](https://developer.mozilla.org/docs/Web/SVG/Reference/Attribute/crossorigin)
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * The cursor attribute specifies the mouse cursor displayed when the mouse pointer is over an element.
@@ -20541,7 +20538,7 @@ export interface IntrinsicElements {
          * 
          * [MDN Reference](https://developer.mozilla.org/docs/Web/SVG/Reference/Attribute/crossorigin)
          */
-        "crossorigin"?: LiteralUnion<"anonymous" | "use-credentials"> | true;
+        "crossorigin"?: AttributeValue<"anonymous" | "use-credentials">;
         
         /**
          * This attribute indicates the name of the attribute in the parent element that is going to be changed during an animation.
