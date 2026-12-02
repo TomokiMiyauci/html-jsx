@@ -1,20 +1,12 @@
 import { Children, Child, AttributeValue } from "./node.ts";
 import { DOMHost, DomMeta } from "./dom.ts";
+import { KeyFactory } from "./key.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
-
-const keyManager = {
-  container: "@root",
-  text: "@text",
-  element: (ns: string, tag: string, key: string | null): string => {
-    const keyExpr = key === null ? "" : `#${key}`;
-
-    return `@element:${tag}:${ns}` + keyExpr;
-  },
-};
 
 export class Renderer {
   #reconciler: Reconciler;
   #metas: WeakMap<Branch, DomMeta>;
+  #keyFactory = new KeyFactory();
 
   constructor(container: ParentNode, document?: Document) {
     const metas = new WeakMap<Branch, DomMeta>();
@@ -34,8 +26,8 @@ export class Renderer {
 
   render(children: Children): void {
     const next = Branch.of(
-      keyManager.container,
-      toBranches(children, this.#metas, null),
+      this.#keyFactory.container,
+      toBranches(children, this.#metas, null, this.#keyFactory),
     );
     this.#metas.set(next, { type: "container" });
 
@@ -51,12 +43,13 @@ function toBranches(
   children: Children,
   map: WeakMap<Branch, DomMeta>,
   namespace: string | null,
+  keyFactory: KeyFactory,
 ): Branch[] {
   if (Array.isArray(children)) {
-    return children.map((c) => toBranch(c, map, namespace));
+    return children.map((c) => toBranch(c, map, namespace, keyFactory));
   }
 
-  return [toBranch(children, map, namespace)];
+  return [toBranch(children, map, namespace, keyFactory)];
 }
 
 const enum Namespace {
@@ -72,9 +65,10 @@ function toBranch(
   child: Child,
   map: WeakMap<Branch, DomMeta>,
   namespace: string | null,
+  keyFactory: KeyFactory,
 ): Branch {
   if (typeof child === "string") {
-    const branch = Branch.of(keyManager.text);
+    const branch = Branch.of(keyFactory.text);
 
     map.set(branch, { type: "text", properties: { data: child } });
 
@@ -96,8 +90,8 @@ function toBranch(
       : currentNs;
 
   const branch = Branch.of(
-    keyManager.element(currentNs, child.type, child.key),
-    toBranches(child.children, map, childNs),
+    keyFactory.element(currentNs, child.type, child.key, child.ref),
+    toBranches(child.children, map, childNs, keyFactory),
   );
 
   const attrs = normalizeAttrs(child.attrs);
