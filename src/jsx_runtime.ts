@@ -2,7 +2,7 @@ import type { IntrinsicElements as HTMLIntrinsicElements } from "./generated/htm
 import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.d.ts";
 import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
-import type { Children, VNode } from "./node.ts";
+import type { AttributeValue, Children, VNode } from "./node.ts";
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -57,7 +57,7 @@ export function jsx(
   type: string,
   props: { children?: Children; "$:key"?: string; "$:ref"?: Element },
 ): JSX.Element {
-  const attrs: Record<string, string> = {};
+  const attrs: Record<string, AttributeValue> = {};
   const properties: Record<string, unknown> = {};
   const {
     children: _children = [],
@@ -71,7 +71,7 @@ export function jsx(
     if (key.startsWith("$")) {
       properties[key.slice(1)] = value;
     } else {
-      attrs[key] = value;
+      attrs[key] = value as AttributeValue;
     }
   }
 
