@@ -50,7 +50,7 @@ export namespace JSX {
   };
 }
 
-export type Children = Child | Children[];
+export type Children = Child | Child[];
 
 export interface Parent {
   children?: Children;
@@ -66,17 +66,17 @@ type DomAttributes<T> = {
 
 export function jsx(
   type: string,
-  props: { children?: Child; "$:key"?: string; "$:ref"?: Element },
+  props: { children?: Children; "$:key"?: string; "$:ref"?: Element },
 ): JSX.Element {
   const attrs: Record<string, string> = {};
   const properties: Record<string, unknown> = {};
   const {
-    children: _children,
+    children: _children = [],
     "$:key": key = null,
     "$:ref": ref = null,
     ...rest
   } = props;
-  const children = _children === undefined ? [] : [_children];
+  const children = Array.isArray(_children) ? _children : [_children];
 
   for (const [key, value] of Object.entries(rest)) {
     if (key.startsWith("$")) {

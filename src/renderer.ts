@@ -53,8 +53,9 @@ function toBranches(
   map: WeakMap<Branch, DomMeta>,
   namespace: string | null,
 ): Branch[] {
-  if (Array.isArray(children))
-    return children.flatMap((c) => toBranches(c, map, namespace));
+  if (Array.isArray(children)) {
+    return children.map((c) => toBranch(c, map, namespace));
+  }
 
   return [toBranch(children, map, namespace)];
 }
