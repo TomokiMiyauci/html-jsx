@@ -58,7 +58,7 @@ function attributeType(
 
   const literals = values.map((value) => JSON.stringify(value));
 
-  return `LiteralUnion<${literals.join(" | ")}> | true`;
+  return `AttributeValue<${literals.join(" | ")}>`;
 }
 
 function renderAttribute(
@@ -130,10 +130,7 @@ export function createDeclarationText(data: HTMLDataV1): string {
   const source = `// Generated from vscode-custom-data.
 // Do not edit manually.
 
-export type AttributeValue = string | true;
-
-// Provides literal completions without restricting arbitrary strings.
-export type LiteralUnion<T extends string> = T | (string & Record<never, never>);
+export type AttributeValue<T extends string = string> = T | true | (string & Record<never, never>);
 
 export interface HTMLAttributes {
 ${indent(globals, 4)}
