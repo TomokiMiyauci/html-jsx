@@ -2,7 +2,7 @@ import type { IntrinsicElements as HTMLIntrinsicElements } from "./generated/htm
 import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.d.ts";
 import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
-import type { Child, Children, VNode } from "./node.ts";
+import type { Children, VNode } from "./node.ts";
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -17,37 +17,28 @@ type DomProperties<T> = Partial<
 > &
   Parent;
 
+type IntrinsicMap<Elements extends Record<keyof Elements, Element>, Props> = {
+  [K in keyof Elements]: DomProperties<Elements[K]> &
+    (K extends keyof Props ? Props[K] : {}) & {
+      /** The DOM element instance. */
+      "$:ref"?: Elements[K];
+
+      /** The key used to identify the element. */
+      "$:key"?: string;
+    };
+};
+
 export namespace JSX {
   export type Element = VNode;
 
   export type ElementType = keyof IntrinsicElements;
 
-  export interface IntrinsicAttributes {
-    "$:key"?: string;
-  }
-
-  export type IntrinsicElements = {
-    [k in keyof HTMLElementTagNameMap]: DomProperties<
-      HTMLElementTagNameMap[k]
-    > &
-      HTMLIntrinsicElements[k] & {
-        "$:ref"?: HTMLElementTagNameMap[k];
-      };
-  } & {
-    [k in keyof SVGElementTagNameMap]: DomProperties<SVGElementTagNameMap[k]> &
-      SVGIntrinsicElements[k] & {
-        "$:ref"?: SVGElementTagNameMap[k];
-      };
-  } & {
-    [k in keyof MathMLElementTagNameMap]: DomProperties<
-      MathMLElementTagNameMap[k]
-    > &
-      (k extends keyof MathMLIntrinsicElements
-        ? MathMLIntrinsicElements[k]
-        : {}) & {
-        "$:ref"?: MathMLElementTagNameMap[k];
-      };
-  };
+  export type IntrinsicElements = IntrinsicMap<
+    HTMLElementTagNameMap,
+    HTMLIntrinsicElements
+  > &
+    IntrinsicMap<SVGElementTagNameMap, SVGIntrinsicElements> &
+    IntrinsicMap<MathMLElementTagNameMap, MathMLIntrinsicElements>;
 }
 
 export interface Parent {
@@ -87,29 +78,7 @@ export function jsx(
   return { type, attrs, properties, children, ref, key };
 }
 
-export function jsxs(
-  type: string,
-  props: { children?: Child[]; "$:key"?: string | null; "$:ref"?: Element },
-): JSX.Element {
-  const attrs: Record<string, string> = {};
-  const properties: Record<string, unknown> = {};
-  const {
-    children = [],
-    "$:key": key = null,
-    "$:ref": ref = null,
-    ...rest
-  } = props;
-
-  for (const [key, value] of Object.entries(rest)) {
-    if (key.startsWith("$")) {
-      properties[key.slice(1)] = value;
-    } else {
-      attrs[key] = value;
-    }
-  }
-
-  return { type, attrs, properties, children, ref, key };
-}
+export const jsxs = jsx;
 
 type IfEquals<X, Y, A = X, B = never> =
   (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? A : B;
