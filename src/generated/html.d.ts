@@ -707,7 +707,35 @@ export interface HTMLAttributes {
      * 
      * [WAI-ARIA Reference](https://www.w3.org/TR/wai-aria-1.1/#aria-haspopup)
      */
-    "aria-haspopup"?: AttributeValue<"false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog">;
+    "aria-haspopup"?: AttributeValue<    
+        /**
+         * (default) Indicates the element does not have a popup.
+         */
+        "false" |     
+        /**
+         * Indicates the popup is a menu.
+         */
+        "true" |     
+        /**
+         * Indicates the popup is a menu.
+         */
+        "menu" |     
+        /**
+         * Indicates the popup is a listbox.
+         */
+        "listbox" |     
+        /**
+         * Indicates the popup is a tree.
+         */
+        "tree" |     
+        /**
+         * Indicates the popup is a grid.
+         */
+        "grid" |     
+        /**
+         * Indicates the popup is a dialog.
+         */
+        "dialog">;
     
     /**
      * Indicates whether the [element](https://www.w3.org/TR/wai-aria-1.1/#dfn-element) is exposed to an accessibility API. See related [`aria-disabled`](https://www.w3.org/TR/wai-aria-1.1/#aria-disabled).
@@ -2225,7 +2253,15 @@ export interface IntrinsicElements {
         /**
          * Indicates how the browser should load the image.
          */
-        "loading"?: AttributeValue<"eager" | "lazy">;
+        "loading"?: AttributeValue<    
+            /**
+             * Loads the image immediately, regardless of whether or not the image is currently within the visible viewport (this is the default value).
+             */
+            "eager" |     
+            /**
+             * Defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser. The intent is to avoid the network and storage bandwidth needed to handle the image until it's reasonably certain that it will be needed. This generally improves the performance of the content in most typical use cases.
+             */
+            "lazy">;
         
         /**
          * Provides a hint of the relative priority to use when fetching the image.
@@ -3256,7 +3292,19 @@ export interface IntrinsicElements {
          * 
          * This value can be overridden by a [`formmethod`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#attr-formmethod) attribute on a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button "The HTML <button> element represents a clickable button, which can be used in forms or anywhere in a document that needs simple, standard button functionality.") or [`<input>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input "The HTML <input> element is used to create interactive controls for web-based forms in order to accept data from the user; a wide variety of types of input data and control widgets are available, depending on the device and user agent.") element.
          */
-        "method"?: AttributeValue<"get" | "post" | "dialog">;
+        "method"?: AttributeValue<    
+            /**
+             * Corresponds to the HTTP [GET method](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.3); form data are appended to the `action` attribute URI with a '?' as separator, and the resulting URI is sent to the server. Use this method when the form has no side-effects and contains only ASCII characters.
+             */
+            "get" |     
+            /**
+             * Corresponds to the HTTP [POST method](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.5); form data are included in the body of the form and sent to the server.
+             */
+            "post" |     
+            /**
+             * Use when the form is inside a [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) element to close the dialog when submitted.
+             */
+            "dialog">;
         
         /**
          * The name of the form. In HTML 4, its use is deprecated (`id` should be used instead). It must be unique among the forms in a document and not just an empty string in HTML 5.
