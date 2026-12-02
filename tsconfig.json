@@ -5,6 +5,13 @@
     "types": ["bun"],
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
-    "module": "esnext"
+    "module": "esnext",
+    "noUnusedLocals": true,
+    "noImplicitAny": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noImplicitThis": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedParameters": true
   }
 }
