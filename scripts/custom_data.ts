@@ -4,6 +4,7 @@ import type {
   IAttributeData,
   IReference,
 } from "vscode-html-languageservice";
+import * as prettier from "prettier";
 
 type Tag = ITagData;
 type Attribute = IAttributeData;
@@ -122,7 +123,7 @@ function indent(source: string, spaces = 4): string {
     .join("\n");
 }
 
-export function createDeclarationText(data: HTMLDataV1): string {
+export async function createDeclarationText(data: HTMLDataV1): Promise<string> {
   const valueSets = new Map<string, AttributeValue[]>(
     (data.valueSets ?? []).map((set): [string, AttributeValue[]] => [
       set.name,
@@ -162,5 +163,9 @@ ${indent(elements, 4)}
 }
 `;
 
-  return source;
+  const formatted = await prettier.format(source, {
+    parser: "typescript",
+  });
+
+  return formatted;
 }
