@@ -2,7 +2,7 @@ import type { IntrinsicElements as HTMLIntrinsicElements } from "./generated/htm
 import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.d.ts";
 import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
-import type { Child, VNode } from "./node.ts";
+import type { Child, Children, VNode } from "./node.ts";
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -49,8 +49,6 @@ export namespace JSX {
       };
   };
 }
-
-export type Children = Child | Child[];
 
 export interface Parent {
   children?: Children;

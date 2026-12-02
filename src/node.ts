@@ -34,3 +34,5 @@ export interface VNode {
 export type AttributeValue = string | true | undefined;
 
 export type Child = VNode | string;
+
+export type Children = Child | Child[];

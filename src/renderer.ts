@@ -1,5 +1,4 @@
-import { Children } from "./jsx_runtime.ts";
-import { Child, AttributeValue } from "./node.ts";
+import { Children, Child, AttributeValue } from "./node.ts";
 import { DOMHost, DomMeta } from "./dom.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
 
