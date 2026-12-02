@@ -108,7 +108,7 @@ export class DOMHost implements Host {
   }
 
   #beforeOf(at: Anchor): Node | null {
-    return at.before ? this.#resolve(at.before) : null;
+    return at.before && this.#resolve(at.before);
   }
 
   #mount(vnode: Branch): Node {
