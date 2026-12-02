@@ -10,6 +10,11 @@ type Attribute = IAttributeData;
 type Description = Tag["description"];
 type Reference = IReference;
 
+interface AttributeValue {
+  name: string;
+  description?: string;
+}
+
 function descriptionOf(description: Description): string {
   if (typeof description === "string") {
     return description;
@@ -46,7 +51,7 @@ function uniqueByName<T extends { name: string }>(
 
 function attributeType(
   attribute: Attribute,
-  valueSets: ReadonlyMap<string, string[]>,
+  valueSets: ReadonlyMap<string, AttributeValue[]>,
 ): string {
   const values = attribute.valueSet
     ? valueSets.get(attribute.valueSet)
@@ -56,14 +61,23 @@ function attributeType(
     return "AttributeValue";
   }
 
-  const literals = values.map((value) => JSON.stringify(value));
+  const literals = values.map((value) => {
+    if (value.description === undefined) return JSON.stringify(value.name);
+
+    const doc = docComment(value.description);
+    const literal = JSON.stringify(value.name);
+
+    const block = ["", doc, literal].join("\n");
+
+    return indent(block, 4);
+  });
 
   return `AttributeValue<${literals.join(" | ")}>`;
 }
 
 function renderAttribute(
   attribute: Attribute,
-  valueSets: ReadonlyMap<string, string[]>,
+  valueSets: ReadonlyMap<string, AttributeValue[]>,
 ): string {
   const doc = docComment(attribute.description, attribute.references);
 
@@ -78,7 +92,7 @@ function renderAttribute(
 function renderElement(
   tag: Tag,
   globalAttributeNames: ReadonlySet<string>,
-  valueSets: ReadonlyMap<string, string[]>,
+  valueSets: ReadonlyMap<string, AttributeValue[]>,
 ): string {
   const attributes = uniqueByName(tag.attributes).filter(
     (attribute) => !globalAttributeNames.has(attribute.name),
@@ -109,12 +123,19 @@ function indent(source: string, spaces = 4): string {
 }
 
 export function createDeclarationText(data: HTMLDataV1): string {
-  const valueSets = new Map<string, string[]>(
-    (data.valueSets ?? []).map((set): [string, string[]] => [
+  const valueSets = new Map<string, AttributeValue[]>(
+    (data.valueSets ?? []).map((set): [string, AttributeValue[]] => [
       set.name,
-      set.values.map((value) => value.name),
+      set.values.map((value) => ({
+        name: value.name,
+        description:
+          typeof value.description === "string"
+            ? value.description
+            : value.description?.value,
+      })),
     ]),
   );
+
   const globalAttributes = uniqueByName(data.globalAttributes ?? []);
   const globalAttributeNames = new Set(
     globalAttributes.map((attribute) => attribute.name),
