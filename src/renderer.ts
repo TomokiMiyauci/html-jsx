@@ -1,4 +1,4 @@
-import { Children, Child, AttributeValue } from "./node.ts";
+import { Children, Child } from "./node.ts";
 import { DOMHost, DomMeta } from "./dom.ts";
 import { KeyFactory } from "./key.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
@@ -94,37 +94,14 @@ function toBranch(
     toBranches(child.children, map, childNs, keyFactory),
   );
 
-  const attrs = normalizeAttrs(child.attributes);
-
   map.set(branch, {
     type: "element",
     tagName: child.type,
-    attrs,
+    attrs: child.attributes,
     ref: child.ref,
     properties: child.properties,
     namespace: currentNs,
   });
 
   return branch;
-}
-
-function normalizeAttrs(
-  attrs: Record<string, AttributeValue>,
-): Record<string, string> {
-  return Object.entries(attrs).reduce<Record<string, string>>(
-    (acc, [key, value]) => {
-      if (typeof value === "string") {
-        acc[key] = value;
-        return acc;
-      }
-
-      if (value === true) {
-        acc[key] = "";
-        return acc;
-      }
-
-      return acc;
-    },
-    {},
-  );
 }

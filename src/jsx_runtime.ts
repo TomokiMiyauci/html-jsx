@@ -2,8 +2,10 @@ import type { IntrinsicElements as HTMLIntrinsicElements } from "./generated/htm
 import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.d.ts";
 import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
-import type { AttributeValue, Children, VNode } from "./node.ts";
+import type { Children, VNode } from "./node.ts";
 import type { OmitReadonly } from "./util.d.ts";
+
+type AttributeValue = string | true | undefined;
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -58,7 +60,7 @@ export function jsx(
   type: string,
   props: { children?: Children; "$:key"?: string; "$:ref"?: Element },
 ): JSX.Element {
-  const attributes: Record<string, AttributeValue> = {};
+  const attributes: Record<string, string> = {};
   const properties: Record<string, unknown> = {};
   const {
     children: _children = [],
@@ -72,7 +74,13 @@ export function jsx(
     if (key.startsWith("$")) {
       properties[key.slice(1)] = value;
     } else {
-      attributes[key] = value as AttributeValue;
+      const v = value as AttributeValue;
+
+      if (v !== undefined) {
+        const normalied = normalizeAttribute(v);
+
+        attributes[key] = normalied;
+      }
     }
   }
 
@@ -80,3 +88,9 @@ export function jsx(
 }
 
 export const jsxs = jsx;
+
+function normalizeAttribute(value: string | true): string {
+  if (value === true) return "";
+
+  return value;
+}
