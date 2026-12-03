@@ -3,6 +3,7 @@ import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.
 import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
 import type { AttributeValue, Children, VNode } from "./node.ts";
+import type { OmitReadonly } from "./util.d.ts";
 
 type DomSetterOverrides<T> = Pick<
   DomSetterTypes,
@@ -11,7 +12,7 @@ type DomSetterOverrides<T> = Pick<
 
 type DomProperties<T> = Partial<
   Bound<
-    Omit<OmitReadonly<DomAttributes<T>>, keyof DomSetterTypes> &
+    Omit<OmitReadonly<OmitMethod<T>>, keyof DomSetterTypes> &
       DomSetterOverrides<T>
   >
 > &
@@ -49,7 +50,7 @@ type Bound<T> = {
   [K in keyof T as `$${string & K}`]: T[K];
 };
 
-type DomAttributes<T> = {
+type OmitMethod<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K];
 };
 
@@ -79,19 +80,3 @@ export function jsx(
 }
 
 export const jsxs = jsx;
-
-type IfEquals<X, Y, A = X, B = never> =
-  (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? A : B;
-
-type ReadonlyKeys<T> = {
-  [P in keyof T]-?: IfEquals<
-    { [Q in P]: T[P] },
-    { -readonly [Q in P]: T[P] },
-    never,
-    P
-  >;
-}[keyof T];
-
-type PickReadonly<T> = Pick<T, ReadonlyKeys<T>>;
-
-type OmitReadonly<T> = Omit<T, keyof PickReadonly<T>>;
