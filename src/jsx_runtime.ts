@@ -58,7 +58,7 @@ export function jsx(
   type: string,
   props: { children?: Children; "$:key"?: string; "$:ref"?: Element },
 ): JSX.Element {
-  const attrs: Record<string, AttributeValue> = {};
+  const attributes: Record<string, AttributeValue> = {};
   const properties: Record<string, unknown> = {};
   const {
     children: _children = [],
@@ -72,11 +72,11 @@ export function jsx(
     if (key.startsWith("$")) {
       properties[key.slice(1)] = value;
     } else {
-      attrs[key] = value as AttributeValue;
+      attributes[key] = value as AttributeValue;
     }
   }
 
-  return { type, attrs, properties, children, ref, key };
+  return { type, attributes, properties, children, ref, key };
 }
 
 export const jsxs = jsx;

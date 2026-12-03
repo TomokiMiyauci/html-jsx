@@ -50,7 +50,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -66,7 +66,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["Hello"],
         key: null,
@@ -85,12 +85,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["Hello"],
             key: null,
@@ -115,7 +115,7 @@ describe("new Renderer", () => {
       root.render([
         {
           type: "span",
-          attrs: {},
+          attributes: {},
           properties: {},
           children: ["A"],
           key: null,
@@ -124,7 +124,7 @@ describe("new Renderer", () => {
         "B",
         {
           type: "p",
-          attrs: {},
+          attributes: {},
           properties: {},
           children: ["C"],
           key: null,
@@ -143,7 +143,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: { id: "container", class: "test" },
+        attributes: { id: "container", class: "test" },
         properties: {},
         children: [],
         key: null,
@@ -161,7 +161,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "input",
-        attrs: {},
+        attributes: {},
         properties: { value: "Hello", disabled: true },
         children: [],
         key: null,
@@ -191,7 +191,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: { id: "before" },
+        attributes: { id: "before" },
         properties: {},
         children: [],
         key: null,
@@ -200,7 +200,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: { id: "after" },
+        attributes: { id: "after" },
         properties: {},
         children: [],
         key: null,
@@ -217,7 +217,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: { id: "container" },
+        attributes: { id: "container" },
         properties: {},
         children: [],
         key: null,
@@ -226,7 +226,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -241,7 +241,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "input",
-        attrs: {},
+        attributes: {},
         properties: { value: "before" },
         children: [],
         key: null,
@@ -250,7 +250,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "input",
-        attrs: {},
+        attributes: {},
         properties: { value: "after" },
         children: [],
         key: null,
@@ -265,7 +265,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["A"],
         key: null,
@@ -274,7 +274,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["A", "B"],
         key: null,
@@ -290,7 +290,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["A", "B"],
         key: null,
@@ -299,7 +299,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["A"],
         key: null,
@@ -315,7 +315,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "span",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -324,7 +324,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "p",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -341,7 +341,7 @@ describe("new Renderer", () => {
       root.render("Hello");
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -357,7 +357,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -376,12 +376,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["Before"],
             key: null,
@@ -394,12 +394,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["After"],
             key: null,
@@ -429,7 +429,7 @@ describe("new Renderer", () => {
 
       const element: JSX.Element = {
         type: "div",
-        attrs: { id: "container" },
+        attributes: { id: "container" },
         properties: {},
         children: ["Hello"],
         key: null,
@@ -472,12 +472,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["A"],
             key: null,
@@ -490,12 +490,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["A"],
             key: null,
@@ -503,7 +503,7 @@ describe("new Renderer", () => {
           },
           {
             type: "p",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["B"],
             key: null,
@@ -526,12 +526,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["A"],
             key: null,
@@ -539,7 +539,7 @@ describe("new Renderer", () => {
           },
           {
             type: "p",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["B"],
             key: null,
@@ -552,12 +552,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["A"],
             key: null,
@@ -579,7 +579,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["Before"],
         key: null,
@@ -590,7 +590,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: ["After"],
         key: null,
@@ -606,12 +606,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "span",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["A"],
             key: null,
@@ -624,12 +624,12 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [
           {
             type: "p",
-            attrs: {},
+            attributes: {},
             properties: {},
             children: ["B"],
             key: null,
@@ -654,7 +654,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {
+        attributes: {
           id: "container",
           title: "before",
           class: "test",
@@ -667,7 +667,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {
+        attributes: {
           id: "container",
           class: "test",
         },
@@ -689,7 +689,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {
+        attributes: {
           id: "before",
           title: "description",
           class: "test",
@@ -702,7 +702,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {
+        attributes: {
           id: "after",
           title: "description",
           class: "test",
@@ -732,7 +732,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { value },
         children: [],
         key: null,
@@ -753,7 +753,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { value },
         children: [],
         key: null,
@@ -773,7 +773,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { handler },
         children: [],
         key: null,
@@ -794,7 +794,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { value: before },
         children: [],
         key: null,
@@ -803,7 +803,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { value: after },
         children: [],
         key: null,
@@ -824,7 +824,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { value },
         children: [],
         key: null,
@@ -833,7 +833,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { value },
         children: [],
         key: null,
@@ -853,7 +853,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: { customValue: value },
         children: [],
         key: null,
@@ -868,7 +868,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {},
         children: [],
         key: null,
@@ -885,7 +885,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {
           value,
           handler,
@@ -897,7 +897,7 @@ describe("new Renderer", () => {
 
       root.render({
         type: "div",
-        attrs: {},
+        attributes: {},
         properties: {
           value,
         },
@@ -922,7 +922,7 @@ describe("new Renderer", () => {
     root.render([
       {
         type: "div",
-        attrs: { id: "a" },
+        attributes: { id: "a" },
         properties: {},
         children: ["A"],
         key: "a",
@@ -930,7 +930,7 @@ describe("new Renderer", () => {
       },
       {
         type: "div",
-        attrs: { id: "b" },
+        attributes: { id: "b" },
         properties: {},
         children: ["B"],
         key: "b",
@@ -944,7 +944,7 @@ describe("new Renderer", () => {
     root.render([
       {
         type: "div",
-        attrs: { id: "b" },
+        attributes: { id: "b" },
         properties: {},
         children: ["B"],
         key: "b",
@@ -952,7 +952,7 @@ describe("new Renderer", () => {
       },
       {
         type: "div",
-        attrs: { id: "a" },
+        attributes: { id: "a" },
         properties: {},
         children: ["A"],
         key: "a",

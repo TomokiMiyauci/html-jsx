@@ -94,7 +94,7 @@ function toBranch(
     toBranches(child.children, map, childNs, keyFactory),
   );
 
-  const attrs = normalizeAttrs(child.attrs);
+  const attrs = normalizeAttrs(child.attributes);
 
   map.set(branch, {
     type: "element",

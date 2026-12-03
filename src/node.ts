@@ -11,7 +11,7 @@ export interface VNode {
    * The attributes of the virtual node, represented as a record of key-value pairs.
    * The keys are attribute names, and the values can be strings, true (for boolean attributes), or undefined (for absent attributes).
    */
-  attrs: Record<string, AttributeValue>;
+  attributes: Record<string, AttributeValue>;
   /**
    * The properties of the virtual node, represented as a record of key-value pairs.
    * The keys are property names, and the values can be any JavaScript value.
