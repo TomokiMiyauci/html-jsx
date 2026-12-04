@@ -1,31 +1,65 @@
 import type { Anchor, Branch, Host } from "@miyauci/tree-reconciler";
 
+/**
+ * Metadata describing a DOM element branch.
+ */
 export interface ElementMeta {
+  /** Identifies the metadata type. */
   type: "element";
+  /** The element's local name. */
   tagName: string;
+  /** The element's HTML attributes. */
   attrs: Record<string, string>;
+  /** An existing element instance to use instead of creating a new one. */
   ref: Element | null;
+  /** The DOM properties to assign to the element. */
   properties: Record<string, unknown>;
+  /** The element's namespace URI. */
   namespace: string;
 }
 
+/**
+ * Metadata describing a text branch.
+ */
 export interface TextMeta {
+  /** Identifies the metadata type. */
   type: "text";
+  /** The DOM properties to assign to the text node. */
   properties: Record<string, unknown>;
 }
 
+/**
+ * Metadata describing the root container branch.
+ */
 export interface ContainerMeta {
+  /** Identifies the metadata type. */
   type: "container";
 }
 
+/**
+ * Metadata associated with a DOM branch.
+ */
 export type DomMeta = ContainerMeta | ElementMeta | TextMeta;
 
+/**
+ * Implements DOM operations for the tree reconciler.
+ *
+ * Maps branches to DOM nodes and applies structural and property updates
+ * to the associated DOM tree.
+ */
 export class DOMHost implements Host {
   readonly #bindings = new WeakMap<Branch, Node>();
   readonly #document: Document;
   readonly #container: ParentNode;
   readonly #metas: WeakMap<Branch, DomMeta>;
 
+  /**
+   * Creates a DOM host for the specified container.
+   *
+   * @param document The document used to create DOM nodes.
+   * @param container The root container for DOM operations.
+   * @param metas Metadata associated with each branch.
+   */
   constructor(
     document: Document,
     container: ParentNode,

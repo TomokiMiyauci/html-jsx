@@ -1,3 +1,2 @@
-export { type JSX, Fragment } from "./jsx_runtime.ts";
-export type { VNode } from "./node.ts";
-export { createRoot, type Root } from "./renderer.ts";
+export type { VNode, Children } from "./node.ts";
+export { Renderer } from "./renderer.ts";
