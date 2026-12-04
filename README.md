@@ -1,5 +1,7 @@
 # html-jsx
 
+[![JSR](https://jsr.io/badges/@miyauci/html-jsx)](https://jsr.io/@miyauci/html-jsx)
+
 HTML-compliant JSX semantics.
 
 ## Background
