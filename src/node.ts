@@ -35,6 +35,9 @@ export interface VNode {
   ref: Element | null;
 }
 
+/**
+ * Represents a child node.
+ */
 export type Child = VNode | string;
 
 export type Children = Child | Child[];
