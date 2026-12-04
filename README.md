@@ -1,5 +1,7 @@
 # html-jsx
 
+[![JSR](https://jsr.io/badges/@miyauci/html-jsx)](https://jsr.io/@miyauci/html-jsx)
+
 HTML-compliant JSX semantics.
 
 ## Background
@@ -71,6 +73,10 @@ const renderer = new Renderer(container);
 const view = <div>Hello, world!</div>;
 renderer.render(view);
 ```
+
+## Documentation
+
+- [JSX](./docs/jsx.md)
 
 ## License
 
