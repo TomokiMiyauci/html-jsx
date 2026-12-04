@@ -1,5 +1,5 @@
 import { Children, Child } from "./node.ts";
-import { DOMHost, DomMeta } from "./dom.ts";
+import { DOMHost, DomMeta } from "./host.ts";
 import { KeyFactory } from "./key.ts";
 import { Branch, Reconciler } from "@miyauci/tree-reconciler";
 
