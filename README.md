@@ -74,6 +74,10 @@ const view = <div>Hello, world!</div>;
 renderer.render(view);
 ```
 
+## Documentation
+
+- [JSX](./docs/jsx.md)
+
 ## License
 
 [MIT](LICENSE)
