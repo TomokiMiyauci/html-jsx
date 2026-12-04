@@ -3,7 +3,7 @@ import type { IntrinsicElements as SVGIntrinsicElements } from "./generated/svg.
 import type { IntrinsicElements as MathMLIntrinsicElements } from "./generated/mathml.d.ts";
 import type { DomSetterTypes } from "./patch.d.ts";
 import type { Children, VNode } from "./node.ts";
-import type { OmitReadonly } from "./util.d.ts";
+import type { OmitReadonly, OmitMethod } from "./util.d.ts";
 
 type AttributeValue = string | true | undefined;
 
@@ -50,10 +50,6 @@ interface Parent {
 
 type Bound<T> = {
   [K in keyof T as `$${string & K}`]: T[K];
-};
-
-type OmitMethod<T> = {
-  [K in keyof T as T[K] extends Function ? never : K]: T[K];
 };
 
 export function jsx(
